@@ -45,7 +45,6 @@ body.sol .favs button{background:#c8e6c9;color:#000}
   <button onclick="tab('pro')">PRO</button>
 </div>
 
-<!-- LOGIN -->
 <div id="v-login" class="box">
   <b>AgroChat - Entrar / Criar</b>
   <input id="u-nome" placeholder="@apelido (ex: joao)" maxlength="15">
@@ -53,9 +52,7 @@ body.sol .favs button{background:#c8e6c9;color:#000}
   <button onclick="entrar()">ENTRAR</button>
 </div>
 
-<!-- APP PRINCIPAL -->
 <div id="v-app" class="grid hide">
-  <!-- COLUNA 1: CHAT E VOZ -->
   <div id="t-chat" class="box">
     <div id="lista-favs" class="favs"></div>
     <div class="row">
@@ -74,9 +71,7 @@ body.sol .favs button{background:#c8e6c9;color:#000}
     </div>
   </div>
 
-  <!-- COLUNA 2: FERRAMENTAS (Lado a lado no PC) -->
   <div>
-    <!-- CADERNO OFFLINE -->
     <div id="t-cad" class="box hide">
       <b>Caderno Offline</b>
       <textarea id="nota" rows="5" placeholder="Chuvas, manejo, gastos..."></textarea>
@@ -86,7 +81,6 @@ body.sol .favs button{background:#c8e6c9;color:#000}
       </div>
     </div>
 
-    <!-- CALCULADORA RURAL -->
     <div id="t-calc" class="box hide">
       <b>Calculadora Rural</b>
       <input id="c-val" type="number" placeholder="Valor" oninput="calc()">
@@ -100,7 +94,6 @@ body.sol .favs button{background:#c8e6c9;color:#000}
       <div id="c-res" style="margin-top:4px;font-size:12px"></div>
     </div>
 
-    <!-- ATIVAÇÃO PRO -->
     <div id="t-pro" class="box hide">
       <b>AgroChat PRO (R$ 30 Vitalício)</b>
       <p style="font-size:11px">Chave Pix: <b>luanabelusso9@gmail.com</b><br>Envie o comprovante e digite seu código:</p>
@@ -372,4 +365,4 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/
 if(eu) iniciarApp();
 </script>
 </body>
-</html> 
+</html>
