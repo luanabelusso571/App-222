@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>AgroChat</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:monospace,sans-serif}
+body{background:#111;color:#eee;font-size:13px;padding:4px}
+body.sol{background:#fff;color:#000}
+button,input,select,textarea{width:100%;padding:5px;margin:2px 0;border:2px solid #555;background:#222;color:#fff;font-size:13px}
+body.sol button,body.sol input,body.sol select,body.sol textarea{background:#f4f4f4;color:#000;border-color:#000}
+button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #ff0;border-color:#f00}
+.row{display:flex;gap:3px}.row>*{flex:1}
+.sos{background:#b00!important;color:#fff!important;font-weight:bold}
+.pro-ban{background:#d90;color:#000;padding:4px;text-align:center;font-weight:bold;font-size:11px}
+.box{border:1px solid #444;padding:4px;margin-top:4px}
+#msgs{height:160px;overflow-y:auto;border:1px solid #555;padding:3px;margin:3px 0}
+.m{border-bottom:1px dashed #444;padding:2px 0;word-break:break-word}
+.m.priv{border-left:3px solid #0af;padding-left:3px}
+.m.msos{background:#600;color:#fff;padding:2px}
+.hide{display:none}
+@media(min-width:768px){
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:8px;max-width:960px;margin:auto}
+  #msgs{height:380px}
+}
+</style>
+</head>
+<body>
+
+<div id="ad" class="pro-ban">ANÚNCIO: Sementes & Adubos | Tire anúncios por R$30 Pix na aba PRO</div>
+
+<div class="row">
+  <button onclick="tab('chat')">Chat</button>
+  <button onclick="tab('cad')">Caderno</button>
+  <button onclick="tab('calc')">Calc</button>
+  <button onclick="sol()">Sol</button>
+  <button onclick="tab('pro')">PRO</button>
+</div>
+
+<!-- LOGIN -->
+<div id="v-login" class="box">
+  <b>AgroChat - Entrar / Criar</b>
+  <input id="u-nome" placeholder="@apelido (ex: joao)" maxlength="15">
+  <input id="u-pin" type="tel" placeholder="PIN 4 dígitos" maxlength="4">
+  <button onclick="entrar()">ENTRAR</button>
+</div>
+
+<!-- APP PRINCIPAL -->
+<div id="v-app" class="grid hide">
+  <!-- COLUNA 1: CHAT E VOZ -->
+  <div id="t-chat" class="box">
+    <div class="row">
+      <input id="destino" placeholder="Para: TODOS ou @apelido" value="TODOS">
+      <button onclick="iniciarVoz()">📞 Voz</button>
+    </div>
+    <div id="voz-status" class="hide" style="background:#046;color:#fff;padding:4px;margin:2px 0">
+      <span id="voz-txt">Conectando áudio...</span>
+      <button onclick="encerrarVoz()" class="sos">Desligar</button>
+    </div>
+    <div id="msgs">Carregando...</div>
+    <button class="sos" onclick="enviar('sos','[!] ALERTA RÁPIDO / AJUDA NO CAMPO!')">[!] ALERTA RÁPIDO / SOS</button>
+    <div class="row">
+      <input id="txt" placeholder="Mensagem..." onkeydown="if(event.key==='Enter')enviar('texto')">
+      <button style="max-width:65px" onclick="enviar('texto')">OK</button>
+    </div>
+  </div>
+
+  <!-- COLUNA 2: FERRAMENTAS (Lado a lado no PC) -->
+  <div>
+    <!-- CADERNO OFFLINE -->
+    <div id="t-cad" class="box hide">
+      <b>Caderno Offline</b>
+      <textarea id="nota" rows="5" placeholder="Chuvas, manejo, gastos..."></textarea>
+      <div class="row">
+        <button onclick="salvarNota()">Salvar</button>
+        <button onclick="enviarNota()">Mandar Chat</button>
+      </div>
+    </div>
+
+    <!-- CALCULADORA RURAL -->
+    <div id="t-calc" class="box hide">
+      <b>Calculadora Rural</b>
+      <input id="c-val" type="number" placeholder="Valor" oninput="calc()">
+      <select id="c-un" onchange="calc()">
+        <option value="ha">Hectares (ha)</option>
+        <option value="m2">Metros² (m²)</option>
+        <option value="ap">Alqueire Paulista (2,42)</option>
+        <option value="am">Alqueire Mineiro (4,84)</option>
+        <option value="sc">Sacas 60kg (Total kg)</option>
+      </select>
+      <div id="c-res" style="margin-top:4px;font-size:12px"></div>
+    </div>
+
+    <!-- ATIVAÇÃO PRO -->
+    <div id="t-pro" class="box hide">
+      <b>AgroChat PRO (R$ 30 Vitalício)</b>
+      <p style="font-size:11px">Chave Pix: <b>pix@agrochat.com.br</b><br>Envie o comprovante e digite seu código:</p>
+      <input id="cod-pro" placeholder="Código único">
+      <button onclick="ativarPro()">ATIVAR AGORA</button>
+    </div>
+  </div>
+</div>
+
+<audio id="remoto" autoplay></audio>
+
+<script>
+const URL_SB = "SUA_URL_SUPABASE/rest/v1";
+const KEY_SB = "SUA_ANON_KEY";
+const H = {"apikey":KEY_SB,"Authorization":"Bearer "+KEY_SB,"Content-Type":"application/json"};
+
+let eu = localStorage.getItem("ac_user") || "";
+let pro = localStorage.getItem("ac_pro") === "1";
+let pc = null, localStream = null, timer = null;
+
+const $ = id => document.getElementById(id);
+
+function sol(){ document.body.classList.toggle("sol"); }
+
+function tab(t){
+  if(!eu) return;
+  if(window.innerWidth < 768){
+    ["chat","cad","calc","pro"].forEach(x => $("t-"+x).classList.add("hide"));
+    $("t-"+t).classList.remove("hide");
+  } else {
+    ["cad","calc","pro"].forEach(x => $("t-"+x).classList.add("hide"));
+    if(t!=="chat") $("t-"+t).classList.remove("hide");
+  }
+}
+
+async function api(path, opt={}){
+  opt.headers = Object.assign({}, H, opt.headers);
+  const r = await fetch(URL_SB + path, opt);
+  return r.status === 204 ? null : r.json();
+}
+
+async function entrar(){
+  let n = $("u-nome").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
+  let p = $("u-pin").value.trim();
+  if(!n || p.length !== 4) return alert("Use apelido válido e PIN de 4 números.");
+  n = "@" + n;
+  const res = await api(`/usuarios?apelido=eq.${n}`);
+  if(res.length){
+    if(res[0].pin !== p) return alert("PIN incorreto!");
+    pro = res[0].pro;
+  } else {
+    await api("/usuarios", {method:"POST", body:JSON.stringify({apelido:n, pin:p})});
+  }
+  eu = n;
+  localStorage.setItem("ac_user", eu);
+  localStorage.setItem("ac_pro", pro ? "1" : "0");
+  iniciarApp();
+}
+
+function iniciarApp(){
+  $("v-login").classList.add("hide");
+  $("v-app").classList.remove("hide");
+  if(pro) $("ad").classList.add("hide");
+  $("nota").value = localStorage.getItem("ac_nota") || "";
+  if(window.innerWidth >= 768) $("t-calc").classList.remove("hide");
+  lerMsgs();
+  timer = setInterval(lerMsgs, 5000);
+}
+
+async function lerMsgs(){
+  if(!eu) return;
+  const q = `/mensagens?or=(para_usuario.eq.TODOS,para_usuario.eq.${eu},de_usuario.eq.${eu})&order=id.desc&limit=25`;
+  const lista = await api(q);
+  if(!Array.isArray(lista)) return;
+  let html = "";
+  lista.reverse().forEach(m => {
+    if(m.tipo === "chamada" && m.para_usuario === eu){
+      tratarSinalVoz(m);
+      return;
+    }
+    if(m.tipo === "chamada") return;
+    let cls = "m" + (m.para_usuario !== "TODOS" ? " priv" : "") + (m.tipo === "sos" ? " msos" : "");
+    let tag = m.para_usuario !== "TODOS" ? ` [Priv->${m.para_usuario}]` : "";
+    html += `<div class="${cls}"><b>${m.de_usuario}${tag}:</b> ${esc(m.conteudo)}</div>`;
+  });
+  const box = $("msgs");
+  const fim = box.scrollTop + box.clientHeight >= box.scrollHeight - 20;
+  box.innerHTML = html;
+  if(fim) box.scrollTop = box.scrollHeight;
+}
+
+async function enviar(tipo="texto", textoFixo=null){
+  const t = textoFixo || $("txt").value.trim();
+  if(!t) return;
+  let dest = $("destino").value.trim().toLowerCase();
+  if(dest !== "todos" && !dest.startsWith("@")) dest = "@" + dest;
+  if(dest === "todos") dest = "TODOS";
+  if(!textoFixo) $("txt").value = "";
+  await api("/mensagens", {
+    method:"POST",
+    body:JSON.stringify({de_usuario:eu, para_usuario:dest, tipo:tipo, conteudo:t})
+  });
+  lerMsgs();
+}
+
+// LIGAÇÃO P2P SEM CHIP (WebRTC via Supabase)
+let ultimoSinalId = 0;
+async function iniciarVoz(){
+  let dest = $("destino").value.trim().toLowerCase();
+  if(!dest || dest === "todos") return alert("Digite o @apelido no campo Para: para ligar.");
+  if(!dest.startsWith("@")) dest = "@" + dest;
+  if(!navigator.mediaDevices || !window.RTCPeerConnection){
+    return alert("Este aparelho básico não suporta chamada de voz ao vivo. Use o chat de texto!");
+  }
+  $("voz-status").classList.remove("hide");
+  $("voz-txt").innerText = "Chamando " + dest + "...";
+  pc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+  localStream = await navigator.mediaDevices.getUserMedia({audio:true});
+  localStream.getTracks().forEach(tr => pc.addTrack(tr, localStream));
+  pc.ontrack = e => $("remoto").srcObject = e.streams[0];
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  await new Promise(r => setTimeout(r, 1000));
+  await api("/mensagens", {
+    method:"POST",
+    body:JSON.stringify({de_usuario:eu, para_usuario:dest, tipo:"chamada", conteudo:JSON.stringify(pc.localDescription)})
+  });
+}
+
+async function tratarSinalVoz(m){
+  if(m.id <= ultimoSinalId) return;
+  ultimoSinalId = m.id;
+  const sdp = JSON.parse(m.conteudo);
+  if(sdp.type === "offer"){
+    if(!confirm(`Ligação de voz de ${m.de_usuario}. Atender?`)) return;
+    $("voz-status").classList.remove("hide");
+    $("voz-txt").innerText = "Em chamada com " + m.de_usuario;
+    pc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+    localStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    localStream.getTracks().forEach(tr => pc.addTrack(tr, localStream));
+    pc.ontrack = e => $("remoto").srcObject = e.streams[0];
+    await pc.setRemoteDescription(sdp);
+    const ans = await pc.createAnswer();
+    await pc.setLocalDescription(ans);
+    await new Promise(r => setTimeout(r, 1000));
+    await api("/mensagens", {
+      method:"POST",
+      body:JSON.stringify({de_usuario:eu, para_usuario:m.de_usuario, tipo:"chamada", conteudo:JSON.stringify(pc.localDescription)})
+    });
+  } else if(sdp.type === "answer" && pc){
+    $("voz-txt").innerText = "Conectado com " + m.de_usuario;
+    await pc.setRemoteDescription(sdp);
+  }
+}
+
+function encerrarVoz(){
+  if(pc){ pc.close(); pc = null; }
+  if(localStream){ localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+  $("voz-status").classList.add("hide");
+}
+
+// CADERNO & CALCULADORA & PRO
+function salvarNota(){
+  localStorage.setItem("ac_nota", $("nota").value);
+  alert("Salvo offline!");
+}
+function enviarNota(){
+  const n = $("nota").value.trim();
+  if(n){ enviar("texto", "[Caderno] " + n); tab("chat"); }
+}
+
+function calc(){
+  const v = parseFloat($("c-val").value) || 0;
+  const u = $("c-un").value;
+  if(u === "sc"){
+    $("c-res").innerHTML = `Total: <b>${(v*60).toLocaleString()} kg</b> (${(v*0.06).toFixed(2)} ton)`;
+    return;
+  }
+  let ha = u==="ha"?v : u==="m2"?v/10000 : u==="ap"?v*2.42 : v*4.84;
+  $("c-res").innerHTML = `
+    • ${ha.toFixed(2)} ha<br>
+    • ${(ha*10000).toLocaleString()} m²<br>
+    • ${(ha/2.42).toFixed(2)} Alq. Paulista<br>
+    • ${(ha/4.84).toFixed(2)} Alq. Mineiro`;
+}
+
+async function ativarPro(){
+  const c = $("cod-pro").value.trim().toUpperCase();
+  if(!c) return;
+  const res = await api(`/codigos_ativacao?codigo=eq.${c}&usado=eq.false`);
+  if(!res.length) return alert("Código inválido ou já utilizado.");
+  await api(`/codigos_ativacao?codigo=eq.${c}`, {method:"PATCH", body:JSON.stringify({usado:true, usado_por:eu})});
+  await api(`/usuarios?apelido=eq.${eu}`, {method:"PATCH", body:JSON.stringify({pro:true})});
+  pro = true;
+  localStorage.setItem("ac_pro", "1");
+  $("ad").classList.add("hide");
+  alert("PRO ativado para sempre!");
+}
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+if(eu) iniciarApp();
+</script>
+</body>
+  </html>
