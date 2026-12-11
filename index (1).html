@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="theme-color" content="#091316">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>SinalLivre PRO — Comunicação Universal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#0b1215;color:#f1f5f9;font-size:14px;padding:6px;line-height:1.35}
+body.sol{background:#ffffff;color:#000000}
+.wrap{max-width:480px;margin:0 auto}
+.topbar{background:#111d22;border:1px solid #14b8a6;padding:6px 8px;border-radius:8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+body.sol .topbar{background:#e2e8f0;border-color:#000}
+.brand{font-weight:bold;font-size:15px;color:#14b8a6}
+body.sol .brand{color:#000}
+select,input,textarea,button{width:100%;padding:8px;margin:3px 0;border:2px solid #2dd4bf;background:#131f24;color:#ffffff;font-size:14px;border-radius:8px}
+body.sol select,body.sol input,body.sol textarea{background:#ffffff;color:#000000;border-color:#000000}
+select.lang-select{width:auto;padding:4px 6px;font-size:12px}
+button{font-weight:bold;cursor:pointer;background:#0f766e;color:#ffffff;border:2px solid #14b8a6}
+body.sol button{background:#ccfbf1;color:#000000;border-color:#000000}
+button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #facc15;border-color:#ef4444}
+.btn-primary{background:#14b8a6;color:#042f2e;border-color:#5eead4}
+.btn-wpp{background:#16a34a;color:#ffffff;border-color:#4ade80}
+.btn-mail{background:#0284c7;color:#ffffff;border-color:#38bdf8}
+.pro-ban{background:#f59e0b;color:#000000;padding:6px;text-align:center;font-weight:bold;font-size:12px;border-radius:6px;margin-bottom:5px;cursor:pointer}
+.inst-ban{background:#0d9488;color:#ffffff;padding:7px;text-align:center;font-weight:bold;font-size:12px;border-radius:6px;margin-bottom:5px;cursor:pointer}
+.status-bar{font-size:11.5px;background:#111d22;border:1px solid #334155;padding:5px 7px;margin-bottom:5px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+body.sol .status-bar{background:#f1f5f9;border-color:#000}
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:5px}
+.nav button{width:auto;flex:1 1 22%;padding:6px 4px;font-size:11.5px}
+.nav button.ativo{background:#14b8a6;color:#042f2e;border-color:#ffffff}
+body.sol .nav button.ativo{background:#000000;color:#ffffff}
+.box{background:#111d22;border:1px solid #334155;padding:8px;margin-top:4px;border-radius:8px}
+body.sol .box{background:#ffffff;border:2px solid #000000}
+.box h3{font-size:14.5px;margin-bottom:6px;color:#2dd4bf;border-bottom:1px solid #334155;padding-bottom:4px}
+body.sol .box h3{color:#000;border-color:#000}
+.row{display:flex;gap:4px;align-items:center}
+.row>*{flex:1}
+.favs{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0}
+.favs button{width:auto;padding:4px 8px;font-size:11.5px;background:#163038}
+.favs button.canal-ativo{background:#14b8a6;color:#042f2e;border-color:#fff}
+#msgs{height:230px;overflow-y:auto;border:1px solid #334155;background:#070c0e;padding:6px;margin:5px 0;border-radius:6px}
+body.sol #msgs{background:#f8fafc;border-color:#000}
+.m{border-bottom:1px dashed #334155;padding:6px;margin-bottom:5px;border-radius:6px;word-wrap:break-word}
+.m small{color:#94a3b8;font-size:11px;float:right}
+body.sol .m small{color:#334155}
+.m.eu{background:#0f2e2e}
+body.sol .m.eu{background:#e2e8f0}
+.m.priv{border-left:4px solid #38bdf8}
+.m.grp{border-left:4px solid #14b8a6}
+.m.maviso{background:#7c2d12;color:#ffedd5;border-left:4px solid #fb923c}
+.m.msos{background:#9f1239;color:#ffffff;border:2px solid #fda4af}
+.m.msos-m{background:#6b21a8;color:#ffffff;border:2px solid #e9d5ff}
+.m.mradio{border-left:4px solid #f59e0b}
+.sos{background:#e11d48;color:#ffffff;border-color:#fda4af}
+.sos-mulher{background:#9333ea;color:#ffffff;border-color:#e9d5ff}
+.tag-info{font-size:12px;color:#cbd5e1;margin:4px 0}
+body.sol .tag-info{color:#1e293b}
+.card-guia{background:#0b1215;border:1px solid #334155;padding:7px;margin:5px 0;border-radius:6px}
+body.sol .card-guia{background:#f1f5f9;border-color:#000}
+.grupo-item{display:flex;justify-content:space-between;align-items:center;border:1px solid #334155;padding:6px;margin:4px 0;border-radius:6px}
+.video-box{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px}
+.video-box video{width:100%;height:140px;background:#000;border:1px solid #fff}
+.audio-msg{margin-top:4px}
+.audio-msg audio{width:100%;max-width:280px;height:34px;margin-top:2px;border-radius:8px}
+.btn-rec-ativo{background:#dc2626 !important;color:#ffffff !important;border-color:#fca5a5 !important}
+.media-msg{margin-top:4px}
+.media-msg img{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #334155;display:block;margin-top:3px}
+.media-msg video{width:100%;max-width:280px;max-height:180px;border-radius:8px;border:1px solid #334155;display:block;margin-top:3px;background:#000}
+.eco-banner{background:#172554;border:1px solid #60a5fa;color:#dbeafe;padding:5px 7px;border-radius:8px;font-size:11.5px;margin-bottom:5px}
+body.sol .eco-banner{background:#dbeafe;color:#000;border-color:#000}
+.preview-box{background:#0f172a;border:1px solid #38bdf8;border-radius:10px;padding:6px;margin:4px 0}
+body.sol .preview-box{background:#f1f5f9;border-color:#000}
+.preview-box img{max-width:100%;max-height:150px;border-radius:6px;display:block;margin:4px auto}
+.preview-box audio,.preview-box video{width:100%;max-height:140px;margin:4px 0}
+.badge-eco{display:inline-block;background:#065f46;color:#d1fae5;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:bold}
+body.sol .badge-eco{background:#d1fae5;color:#000;border:1px solid #000}
+.aviso-entrega{font-size:11.5px;color:#fbbf24;margin:3px 0}
+.reply-bar{background:#163038;border-left:3px solid #2dd4bf;padding:4px 7px;margin:4px 0;border-radius:6px;font-size:11.5px;display:flex;justify-content:space-between;align-items:center}
+body.sol .reply-bar{background:#e2e8f0;border-color:#000}
+.quote-box{background:rgba(20,184,166,0.12);border-left:3px solid #2dd4bf;padding:3px 6px;margin-bottom:4px;border-radius:4px;font-size:11px;color:#cbd5e1}
+body.sol .quote-box{background:#e2e8f0;color:#000;border-color:#000}
+.msg-actions{display:flex;gap:4px;margin-top:4px;align-items:center;flex-wrap:wrap}
+.msg-actions button{width:auto;padding:2px 6px;font-size:11px;margin:0;background:#16252b;border:1px solid #334155;border-radius:6px}
+body.sol .msg-actions button{background:#f1f5f9;border-color:#000}
+.lock-overlay{position:fixed;inset:0;background:#080e11;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+.lock-card{background:#111d22;border:2px solid #14b8a6;border-radius:14px;padding:16px;max-width:340px;width:100%;text-align:center}
+.chip-exp{font-size:10px;background:#7c2d12;color:#ffedd5;padding:1px 5px;border-radius:4px;margin-left:4px}
+.hide{display:none}
+@supports (backdrop-filter: blur(8px)) {
+  body{background-image:radial-gradient(circle at top right,#0f292e 0%,#080e11 65%)}
+  body.sol{background-image:none}
+  .box,.topbar,.status-bar{box-shadow:0 6px 18px rgba(0,0,0,0.4);border-radius:14px}
+  button,input,select,textarea{border-radius:11px}
+}
+@media(min-width:820px){
+  .wrap{max-width:1060px}
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:10px}
+  #msgs{height:420px}
+}
+</style>
+</head>
+<body>
+
+<div id="lock-screen" class="lock-overlay hide">
+  <div class="lock-card">
+    <h3 data-i18n="lock_titulo">🔒 SinalLivre Bloqueado</h3>
+    <p class="tag-info" data-i18n="lock_desc">Digite seu PIN de 4 dígitos para desbloquear suas conversas:</p>
+    <input id="unlock-pin" type="tel" maxlength="4" placeholder="PIN (4 números)" data-i18n-placeholder="ph_u_pin" onkeydown="if(event.key==='Enter')desbloquearTela()">
+    <button type="button" class="btn-primary" onclick="desbloquearTela()" data-i18n="lock_btn">🔓 Desbloquear</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <div class="brand">📡 SinalLivre <span style="font-size:11px">v6</span></div>
+      <div style="font-size:10.5px;color:#94a3b8" id="perfil-hw">Sincronização Delta • Pronto</div>
+    </div>
+    <div style="display:flex;gap:4px;align-items:center">
+      <select id="sel-idioma" class="lang-select" onchange="mudarIdioma(this.value)" aria-label="Idioma">
+        <option value="auto" id="opt-idioma-auto">🌐 Auto (Celular)</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="it">🇮🇹 Italiano</option>
+      </select>
+      <button type="button" onclick="copiarLinkConvite()" title="Copiar link de convite" style="width:auto;padding:4px 8px;font-size:11.5px;margin:0;background:#0f766e" data-i18n="btn_convidar">🔗 Convidar</button>
+      <button type="button" onclick="bloquearTela()" title="Bloquear tela com PIN" style="width:auto;padding:4px 8px;font-size:12px;margin:0;background:#1e293b">🔒</button>
+    </div>
+  </div>
+
+  <div id="ad" class="pro-ban" onclick="tab('pro')" data-i18n="banner_ad">📢 ANÚNCIO: Patrocinadores Locais | Libere Voz, Vídeo, LoRa e tire anúncios por R$49,90 único (aba PRO)</div>
+  <div id="btn-instalar" class="inst-ban hide" onclick="instalarPWA()" data-i18n="btn_instalar">📲 INSTALAR SINALLIVRE COMO APLICATIVO (OFFLINE)</div>
+
+  <div id="roaming-aviso" class="eco-banner hide">📶 <b>Modo Roaming / Dados Baixos ativo:</b> apenas mensagens novas são baixadas (sync delta) e mídias pesadas só baixam se você tocar.</div>
+  <div class="status-bar">
+    <div>
+      <span id="st-user">👤 Visitante</span> |
+      <span id="st-net">🌐 Online</span> |
+      <span id="st-db">🗄️ DB: Nuvem</span> |
+      <span id="st-fila">📥 Fila: 0</span> |
+      <span id="st-eco" class="badge-eco">📉 Delta Eco</span>
+    </div>
+    <button type="button" onclick="toggleRoaming()" style="width:auto;padding:3px 7px;font-size:11px;margin:0;background:#1e3a8a;border-color:#60a5fa">📶 Eco/Roaming</button>
+  </div>
+
+  <div class="nav">
+    <button id="b-chat" class="ativo" onclick="tab('chat')" data-i18n="nav_chat">💬 Chat</button>
+    <button id="b-grp" onclick="tab('grp')" data-i18n="nav_salas">🏢 Salas</button>
+    <button id="b-hw" onclick="tab('hw')" data-i18n="nav_radio">📡 Rádio/GPS</button>
+    <button id="b-guia" onclick="tab('guia')" data-i18n="nav_guia">📘 Guia</button>
+    <button id="b-cad" onclick="tab('cad')" data-i18n="nav_notas">📒 Notas</button>
+    <button id="b-calc" onclick="tab('calc')" data-i18n="nav_calc">🧮 Calc</button>
+    <button onclick="sol()" data-i18n="nav_sol">☀️ Sol</button>
+    <button id="b-pro" onclick="tab('pro')" style="background:#b45309;color:#fff">⭐ PRO</button>
+  </div>
+
+  <div id="v-login" class="box">
+    <h3 data-i18n="login_titulo">📡 Comunicação Universal — Smartphones & Celulares de Botão</h3>
+    <p class="tag-info" data-i18n="login_desc">Funciona em qualquer aparelho com navegador (Android, iPhone, KaiOS, Positivo P26/P51, PC) para escolas, empresas, famílias e emergências SOS.</p>
+    <div class="row">
+      <button id="tab-entrar-existente" class="btn-primary" onclick="modoLogin('entrar')" data-i18n="btn_ja_tenho">🔑 Já Tenho Conta</button>
+      <button id="tab-criar-nova" onclick="modoLogin('criar')" data-i18n="btn_criar_conta">✨ Criar Conta Nova</button>
+    </div>
+    <div id="aviso-modo-login" class="tag-info" style="font-weight:bold;color:#2dd4bf" data-i18n="hint_entrar">Digite seu @apelido e PIN de 4 dígitos já cadastrados:</div>
+    <input id="u-nome" placeholder="Seu @apelido (ex: lu, joao, portaria)" data-i18n-placeholder="ph_u_nome" maxlength="20">
+    <input id="u-pin" type="tel" placeholder="Senha PIN (4 números)" data-i18n-placeholder="ph_u_pin" maxlength="4" onkeydown="if(event.key==='Enter')entrar()">
+    <button id="btn-submit-login" onclick="entrar()" class="btn-primary" data-i18n="btn_entrar">ENTRAR NA MINHA CONTA</button>
+    <button onclick="tabLoginGuia()" data-i18n="btn_ler_guia">📘 Como Usar em Celular de Botão & SOS</button>
+  </div>
+
+  <div id="v-app" class="grid hide">
+    <div id="t-chat" class="box">
+      <div class="row">
+        <span style="font-size:11.5px;font-weight:bold" data-i18n="lbl_canais">Canais:</span>
+        <span id="medidor-kb" class="badge-eco" title="Toque para zerar contador" onclick="zerarContadorBytes()" style="cursor:pointer">📊 0.0 KB</span>
+        <button style="max-width:74px;padding:3px 6px;font-size:11px" onclick="limparFavs()" data-i18n="btn_limpar">Limpar</button>
+      </div>
+      <div id="lista-favs" class="favs"></div>
+      <div class="row">
+        <input id="destino" placeholder="TODOS, @pessoa ou #sala" value="TODOS" onchange="renderizarDadosMensagens(cacheMensagens);lerMsgs(true)">
+        <input id="busca-chat" placeholder="🔍 Filtrar..." data-i18n-placeholder="ph_busca" style="max-width:110px" oninput="renderizarDadosMensagens(cacheMensagens)">
+        <button type="button" style="max-width:72px;background:#1e293b;font-size:11.5px" onclick="toggleExtrasChat()">⚙️ Mais</button>
+      </div>
+      <div id="chat-extras" class="row hide" style="flex-wrap:wrap">
+        <button id="btn-voz-call" style="background:#0369a1" onclick="iniciarChamada(false)">📞 Voz</button>
+        <button id="btn-vid-call" style="background:#6d28d9" onclick="iniciarChamada(true)">📹 Vídeo</button>
+        <button id="btn-lora-send" style="background:#b45309" onclick="enviarViaRadioManual()">📡 LoRa</button>
+        <select id="sel-expira" style="max-width:130px;padding:6px;font-size:12px" title="Autodestruição">
+          <option value="0">⏱️ Normal</option>
+          <option value="60000">🔥 Expira 1 min</option>
+          <option value="3600000">🔥 Expira 1h</option>
+        </select>
+        <button type="button" style="max-width:115px;background:#334155;font-size:11px" onclick="resetarSyncCompleto()">🔄 Sincronizar</button>
+      </div>
+      <div id="voz-status" class="hide" style="background:#0369a1;color:#fff;padding:6px;margin:4px 0;border-radius:6px">
+        <span id="voz-txt" style="font-weight:bold">Chamando...</span>
+        <div id="area-videos" class="video-box hide">
+          <div><small>Contato:</small><video id="vid-remoto" autoplay playsinline></video></div>
+          <div><small>Você:</small><video id="vid-local" autoplay muted playsinline></video></div>
+        </div>
+        <button onclick="encerrarVoz()" class="sos" style="margin-top:4px" data-i18n="btn_encerrar">Encerrar Chamada</button>
+      </div>
+      <div id="msgs">Carregando mensagens...</div>
+      <div class="row">
+        <button class="sos" onclick="dispararSOS()" data-i18n="btn_sos_geral">🚨 SOS / PÂNICO</button>
+        <button class="sos-mulher" onclick="dispararSOSMulher()" data-i18n="btn_sos_mulher">💜 SOS MULHER</button>
+      </div>
+      <div id="reply-box" class="reply-bar hide">
+        <span id="reply-texto">Respondendo...</span>
+        <button type="button" onclick="cancelarReply()" style="width:auto;padding:2px 6px;font-size:11px;margin:0;background:#475569">✖</button>
+      </div>
+      <div id="aviso-entrega-chat" class="aviso-entrega hide"></div>
+      <div id="preview-midia-box" class="preview-box hide">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b id="preview-titulo" style="font-size:12px">Prévia antes de enviar:</b>
+          <span id="preview-peso" class="badge-eco">0 KB</span>
+        </div>
+        <div id="preview-conteudo"></div>
+        <div class="row">
+          <button type="button" class="btn-primary" onclick="confirmarEnvioPreview()">✅ Confirmar Envio</button>
+          <button type="button" style="background:#475569" onclick="cancelarPreview()">✖ Cancelar</button>
+        </div>
+      </div>
+      <input id="inp-midia" type="file" accept="image/*,video/*" class="hide" onchange="processarArquivoMidia(this)">
+      <div class="row">
+        <input id="txt" placeholder="Digite sua mensagem..." data-i18n-placeholder="ph_txt" onkeydown="if(event.key==='Enter')enviar('texto')">
+        <button id="btn-foto-env" type="button" style="max-width:58px;background:#0369a1" onclick="escolherMidia('image/*')" title="Foto leve">📷</button>
+        <button id="btn-vid-env" type="button" style="max-width:58px;background:#5b21b6" onclick="escolherMidia('video/*')" title="Vídeo curto">🎬</button>
+        <button id="btn-audio-rec" type="button" style="max-width:86px;background:#0284c7" onclick="toggleGravacaoAudio()">🎤 Áudio</button>
+        <button style="max-width:54px;background:#c2410c" onclick="enviar('aviso')" title="Aviso destacado">📢</button>
+        <button style="max-width:54px" class="btn-primary" onclick="enviar('texto')">OK</button>
+      </div>
+    </div>
+
+    <div>
+      <div id="t-grp" class="box hide">
+        <h3 data-i18n="grp_titulo">🏢 Salas de Escolas, Setores & Grupos</h3>
+        <p class="tag-info" data-i18n="grp_desc">Crie salas fechadas (#nome) com ou sem senha para turmas, setores, equipes ou família.</p>
+        <div class="card-guia">
+          <b data-i18n="grp_criar_lbl">Criar ou Entrar em Sala (#nome):</b>
+          <input id="g-nome" placeholder="Ex: diretoria, portaria, familia" data-i18n-placeholder="ph_g_nome" maxlength="20">
+          <input id="g-senha" type="tel" placeholder="Senha da sala (opcional)" data-i18n-placeholder="ph_g_senha" maxlength="8">
+          <button onclick="criarOuEntrarGrupo()" class="btn-primary" data-i18n="btn_abrir_sala">➕ Criar / Abrir Sala</button>
+        </div>
+        <div class="card-guia">
+          <b data-i18n="grp_modelos">Atalhos Rápidos:</b>
+          <div class="row">
+            <button style="font-size:11px;padding:5px" onclick="atalhoGrupo('diretoria')">#diretoria</button>
+            <button style="font-size:11px;padding:5px" onclick="atalhoGrupo('professores')">#professores</button>
+            <button style="font-size:11px;padding:5px" onclick="atalhoGrupo('portaria')">#portaria</button>
+          </div>
+          <div class="row">
+            <button style="font-size:11px;padding:5px" onclick="atalhoGrupo('operacional')">#operacional</button>
+            <button style="font-size:11px;padding:5px" onclick="atalhoGrupo('logistica')">#logistica</button>
+            <button style="font-size:11px;padding:5px" onclick="atalhoGrupo('familia')">#familia</button>
+          </div>
+        </div>
+        <div class="card-guia">
+          <b data-i18n="grp_priv_lbl">Bate-Papo Privado (1 para 1):</b>
+          <div class="row">
+            <input id="p-user" placeholder="@apelido" data-i18n-placeholder="ph_p_user">
+            <button onclick="abrirPrivado()" style="max-width:105px;background:#0369a1" data-i18n="btn_conversar">💬 Abrir</button>
+          </div>
+        </div>
+        <b data-i18n="grp_salvos">Salas Salvas:</b>
+        <div id="lista-grupos"></div>
+      </div>
+
+      <div id="t-hw" class="box hide">
+        <h3 data-i18n="hw_titulo">📡 Recursos do Aparelho & Rádio</h3>
+        <div id="hw-cap-aviso" class="card-guia" style="font-size:12px">Verificando hardware deste celular...</div>
+        <button id="btn-roaming" type="button" onclick="toggleRoaming()">📶 Modo Roaming / Economia Extrema: OFF</button>
+        <button id="btn-gps" onclick="enviarGPS()" data-i18n="btn_gps">📍 Enviar Localização GPS / Rede</button>
+        <button id="btn-lanterna" onclick="toggleLanterna()" data-i18n="btn_lanterna">🔦 Lanterna Sinalizadora</button>
+        <button id="btn-bussola" onclick="testarBussola()" data-i18n="btn_bussola">🧭 Checar Bússola / Sensores</button>
+        <button id="btn-som" onclick="toggleSom()">🔔 Alerta Sonoro & Vibração: ON</button>
+        <button type="button" style="background:#334155" onclick="limparCacheLocalMensagens()">🧹 Limpar Cache Local do Aparelho</button>
+        <hr style="border-color:#334155;margin:6px 0">
+        <b data-i18n="hw_pro_lbl">Recursos Plano PRO (R$ 49,90 Único):</b>
+        <button id="btn-voz-ht" onclick="toggleHT()">📻 Rádio Falante / Intercom: OFF</button>
+        <button id="btn-bt-on" onclick="conectarRadioBT()" style="background:#b45309">🔗 Parear Placa LoRa / Bluetooth</button>
+        <button onclick="desconectarRadioBT()" id="btn-bt-off" class="hide" style="background:#475569">Desconectar Rádio</button>
+        <div id="hw-info" class="tag-info">Pronto.</div>
+      </div>
+
+      <div id="t-guia" class="box hide">
+        <h3 data-i18n="guia_titulo">📘 Compatibilidade & Economia de Dados</h3>
+        <div class="card-guia">
+          <b>1. Sincronização Delta (Economia de até 95% de dados):</b><br>
+          • Após carregar as mensagens iniciais, o app busca apenas mensagens novas a partir da última chave recebida, sem baixar histórico repetido.<br>
+          • Em dados móveis ou roaming, fotos e vídeos ficam recolhidos com o peso em KB para você escolher se quer abrir.
+        </div>
+        <div class="card-guia">
+          <b>2. Celulares de Botão (Positivo P26, P51, Multilaser, Nokia, KaiOS):</b><br>
+          • Abra o link no navegador do aparelho e use as setas + tecla central <b>OK</b>.<br>
+          • Chat Geral, Salas com senha, Privado, Avisos, SOS Geral, SOS Mulher (180), Notas e Calculadora funcionam completos.
+        </div>
+        <div class="card-guia">
+          <b>3. Instalar na Tela Inicial (Android / iPhone / PC):</b><br>
+          • No navegador, toque em <b>Instalar aplicativo</b> (ou <b>Adicionar à tela de início</b>) para abrir em tela cheia e offline.
+        </div>
+      </div>
+
+      <div id="t-cad" class="box hide">
+        <h3 data-i18n="cad_titulo">📒 Bloco de Notas Offline</h3>
+        <textarea id="nota" rows="5" placeholder="Anote telefones, senhas de salas, recados..." data-i18n-placeholder="ph_nota"></textarea>
+        <div class="row">
+          <button onclick="salvarNota()" class="btn-primary" data-i18n="btn_salvar_nota">💾 Salvar</button>
+          <button onclick="enviarNota()" data-i18n="btn_enviar_nota">📤 Enviar no Chat</button>
+        </div>
+      </div>
+
+      <div id="t-calc" class="box hide">
+        <h3 data-i18n="calc_titulo">🧮 Calculadora Rápida</h3>
+        <input id="c-val" type="number" placeholder="Digite um número" data-i18n-placeholder="ph_c_val" oninput="calc()">
+        <select id="c-un" onchange="calc()">
+          <option value="pct">Porcentagens (10%, 15%, 20%)</option>
+          <option value="div">Dividir por 2, 3 e 4</option>
+          <option value="km">Km para Metros e Milhas</option>
+          <option value="ha">Hectares para m² e Alqueire</option>
+        </select>
+        <div id="c-res" class="card-guia">Digite um valor acima.</div>
+      </div>
+
+      <div id="t-pro" class="box hide">
+        <h3 data-i18n="pro_titulo">⭐ SinalLivre PRO — R$ 49,90 / US$ 9.90 (Vitalício)</h3>
+        <p class="tag-info">
+          ✔ Voz e Vídeo ao Vivo (em aparelhos compatíveis)<br>
+          ✔ Rádio Falante / Intercom (lê mensagens em voz alta)<br>
+          ✔ Pareamento Bluetooth com Rádios LoRa<br>
+          ✔ Remove todos os anúncios para sempre
+        </p>
+        <div class="card-guia">
+          <b data-i18n="pix_titulo">🇧🇷 Brasil — Pix (Pagamento Único R$ 49,90):</b><br>
+          <b style="color:#2dd4bf">luanabelusso9@gmail.com</b>
+          <button onclick="copiarPix()" class="btn-primary" style="margin-top:5px" data-i18n="btn_pix">📋 Copiar Chave Pix</button>
+        </div>
+        <div class="card-guia">
+          <b data-i18n="intl_titulo">🌍 Clientes Internacionais / Suporte Direto:</b><br>
+          <span class="tag-info" data-i18n="intl_desc">Fora do Brasil ou precisa de ajuda? Fale com nosso suporte para pagar via PayPal/Wise/Cartão e receber seu código PRO na hora:</span>
+          <div class="row" style="margin-top:5px">
+            <button onclick="abrirSuporteWhatsApp()" class="btn-wpp" data-i18n="btn_sup_wpp">💬 Suporte WhatsApp</button>
+            <button onclick="abrirSuporteEmail()" class="btn-mail" data-i18n="btn_sup_email">✉️ Suporte E-mail</button>
+          </div>
+        </div>
+        <input id="cod-pro" placeholder="Código PRO (opcional)" data-i18n-placeholder="ph_cod_pro">
+        <button onclick="ativarPro()" style="background:#b45309;color:#fff" data-i18n="btn_ativar">🔓 ATIVAR PRO AGORA</button>
+        <button onclick="sair()" style="margin-top:8px;background:#7f1d1d;color:#fff" data-i18n="btn_sair">🚪 Sair / Trocar Conta</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="remoto-audio" autoplay></audio>
+
+<script>
+var URL_FB = "https://agrochat-63984-default-rtdb.firebaseio.com";
+var SUPORTE_WPP = "555496139284";
+var SUPORTE_EMAIL = "luanabelusso9@gmail.com";
+
+var CAP = {
+  isFeaturePhone: false,
+  webrtc: !!(window.RTCPeerConnection && navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+  camera: false,
+  gps: !!navigator.geolocation,
+  bluetooth: !!navigator.bluetooth,
+  tts: !!("speechSynthesis" in window),
+  audioCtx: !!(window.AudioContext || window.webkitAudioContext)
+};
+
+(function detectarAparelho(){
+  var ua = (navigator.userAgent || "").toLowerCase();
+  var telaPequena = (window.screen && window.screen.width <= 320);
+  var semTouch = !("ontouchstart" in window) && (navigator.maxTouchPoints || 0) === 0;
+  if(ua.indexOf("kaios") > -1 || ua.indexOf("opera mini") > -1 || ua.indexOf("spreadtrum") > -1 || ua.indexOf("unisoc") > -1 || ua.indexOf("mre") > -1 || ua.indexOf("maui") > -1 || (telaPequena && semTouch)){
+    CAP.isFeaturePhone = true;
+  }
+})();
+
+var I18N = {
+  pt: {
+    opt_auto: "🌐 Auto (Celular)", btn_convidar: "🔗 Convidar",
+    lock_titulo: "🔒 SinalLivre Bloqueado", lock_desc: "Digite seu PIN de 4 dígitos para desbloquear suas conversas:", lock_btn: "🔓 Desbloquear",
+    ph_u_nome: "Seu @apelido (ex: lu, joao, portaria)", ph_u_pin: "Senha PIN (4 números)", ph_busca: "🔍 Filtrar...", ph_txt: "Digite sua mensagem...", ph_g_nome: "Ex: diretoria, portaria, familia", ph_g_senha: "Senha da sala (opcional)", ph_p_user: "@apelido", ph_nota: "Anote telefones, senhas de salas, recados...", ph_c_val: "Digite um número", ph_cod_pro: "Código PRO (opcional)",
+    banner_ad: "📢 ANÚNCIO: Patrocinadores Locais | Libere Voz, Vídeo, LoRa e tire anúncios por R$49,90 único (aba PRO)",
+    btn_instalar: "📲 INSTALAR SINALLIVRE COMO APLICATIVO (OFFLINE)",
+    nav_chat: "💬 Chat", nav_salas: "🏢 Salas", nav_radio: "📡 Rádio/GPS", nav_guia: "📘 Guia", nav_notas: "📒 Notas", nav_calc: "🧮 Calc", nav_sol: "☀️ Sol",
+    login_titulo: "📡 Comunicação Universal — Smartphones & Celulares de Botão",
+    login_desc: "Funciona em qualquer aparelho com navegador (Android, iPhone, KaiOS, Positivo P26/P51, PC) para escolas, empresas, famílias e emergências SOS.",
+    btn_ja_tenho: "🔑 Já Tenho Conta", btn_criar_conta: "✨ Criar Conta Nova",
+    hint_entrar: "Digite seu @apelido e PIN de 4 dígitos já cadastrados:",
+    hint_criar: "Escolha um @apelido novo e crie uma senha PIN de 4 dígitos:",
+    btn_entrar: "ENTRAR NA MINHA CONTA", btn_cadastrar: "CRIAR CONTA E ENTRAR",
+    btn_ler_guia: "📘 Como Usar em Celular de Botão & SOS",
+    lbl_canais: "Canais:", btn_limpar: "Limpar",
+    btn_sos_geral: "🚨 SOS / PÂNICO", btn_sos_mulher: "💜 SOS MULHER",
+    btn_encerrar: "Encerrar Chamada",
+    grp_titulo: "🏢 Salas de Escolas, Setores & Grupos",
+    grp_desc: "Crie salas fechadas (#nome) com ou sem senha para turmas, setores, equipes ou família.",
+    grp_criar_lbl: "Criar ou Entrar em Sala (#nome):", btn_abrir_sala: "➕ Criar / Abrir Sala",
+    grp_modelos: "Atalhos Rápidos:", grp_priv_lbl: "Bate-Papo Privado (1 para 1):",
+    btn_conversar: "💬 Abrir", grp_salvos: "Salas Salvas:",
+    hw_titulo: "📡 Recursos do Aparelho & Rádio",
+    btn_gps: "📍 Enviar Localização GPS / Rede",
+    btn_lanterna: "🔦 Lanterna Sinalizadora",
+    btn_bussola: "🧭 Checar Bússola / Sensores",
+    hw_pro_lbl: "Recursos Plano PRO (R$ 49,90 Único):",
+    guia_titulo: "📘 Compatibilidade & Economia de Dados",
+    cad_titulo: "📒 Bloco de Notas Offline",
+    btn_salvar_nota: "💾 Salvar", btn_enviar_nota: "📤 Enviar no Chat",
+    calc_titulo: "🧮 Calculadora Rápida",
+    pro_titulo: "⭐ SinalLivre PRO — R$ 49,90 / US$ 9.90 (Vitalício)",
+    pix_titulo: "🇧🇷 Brasil — Pix (Pagamento Único R$ 49,90):",
+    btn_pix: "📋 Copiar Chave Pix",
+    intl_titulo: "🌍 Clientes Internacionais / Suporte Direto:",
+    intl_desc: "Fora do Brasil ou precisa de ajuda? Fale com nosso suporte para pagar via PayPal/Wise/Cartão e receber seu código PRO na hora:",
+    btn_sup_wpp: "💬 Suporte WhatsApp",
+    btn_sup_email: "✉️ Suporte E-mail",
+    btn_ativar: "🔓 ATIVAR PRO AGORA", btn_sair: "🚪 Sair / Trocar Conta"
+  },
+  en: {
+    opt_auto: "🌐 Auto (Device)", btn_convidar: "🔗 Invite",
+    lock_titulo: "🔒 SinalLivre Locked", lock_desc: "Enter your 4-digit PIN to unlock your chats:", lock_btn: "🔓 Unlock",
+    ph_u_nome: "Your @username (e.g. john, office)", ph_u_pin: "4-digit PIN", ph_busca: "🔍 Filter...", ph_txt: "Type your message...", ph_g_nome: "E.g. team, family, support", ph_g_senha: "Room password (optional)", ph_p_user: "@username", ph_nota: "Write phone numbers, passwords, notes...", ph_c_val: "Enter a number", ph_cod_pro: "PRO code (optional)",
+    banner_ad: "📢 AD: Sponsor Space | Unlock Voice, Video, LoRa & remove ads for $9.90 one-time (PRO tab)",
+    btn_instalar: "📲 INSTALL SINALLIVRE AS AN APP (OFFLINE)",
+    nav_chat: "💬 Chat", nav_salas: "🏢 Rooms", nav_radio: "📡 Radio/GPS", nav_guia: "📘 Guide", nav_notas: "📒 Notes", nav_calc: "🧮 Calc", nav_sol: "☀️ Sun",
+    login_titulo: "📡 Universal Chat — Smartphones & Keypad Feature Phones",
+    login_desc: "Works on any browser device (Android, iPhone, KaiOS, keypad phones, PC) for schools, businesses, families & SOS.",
+    btn_ja_tenho: "🔑 Sign In", btn_criar_conta: "✨ New Account",
+    hint_entrar: "Enter your existing @username and 4-digit PIN:",
+    hint_criar: "Choose a new @username and create a 4-digit PIN:",
+    btn_entrar: "SIGN IN", btn_cadastrar: "CREATE ACCOUNT",
+    btn_ler_guia: "📘 How to Use on Keypad Phones & SOS",
+    lbl_canais: "Channels:", btn_limpar: "Clear",
+    btn_sos_geral: "🚨 SOS / PANIC", btn_sos_mulher: "💜 WOMEN SOS",
+    btn_encerrar: "End Call",
+    grp_titulo: "🏢 School, Team & Family Rooms",
+    grp_desc: "Create private rooms (#name) with or without a password for classes, teams, or family.",
+    grp_criar_lbl: "Create or Join Room (#name):", btn_abrir_sala: "➕ Create / Open Room",
+    grp_modelos: "Quick Shortcuts:", grp_priv_lbl: "Private Direct Chat (1-on-1):",
+    btn_conversar: "💬 Open", grp_salvos: "Saved Rooms:",
+    hw_titulo: "📡 Device Hardware & Radio",
+    btn_gps: "📍 Send GPS / Network Location",
+    btn_lanterna: "🔦 Signal Flashlight",
+    btn_bussola: "🧭 Check Compass / Sensors",
+    hw_pro_lbl: "PRO Plan Features ($9.90 One-Time):",
+    guia_titulo: "📘 Device Compatibility & Data Saver",
+    cad_titulo: "📒 Offline Notepad",
+    btn_salvar_nota: "💾 Save", btn_enviar_nota: "📤 Send to Chat",
+    calc_titulo: "🧮 Quick Calculator",
+    pro_titulo: "⭐ SinalLivre PRO — US$ 9.90 Lifetime License",
+    pix_titulo: "🇧🇷 Brazil — Pix (R$ 49.90 One-Time):",
+    btn_pix: "📋 Copy Pix Key",
+    intl_titulo: "🌍 International Customers / Live Support:",
+    intl_desc: "Outside Brazil or need assistance? Contact support to pay via PayPal, Wise or Card and receive your PRO code:",
+    btn_sup_wpp: "💬 WhatsApp Support",
+    btn_sup_email: "✉️ Email Support",
+    btn_ativar: "🔓 ACTIVATE PRO NOW", btn_sair: "🚪 Sign Out"
+  },
+  es: {
+    opt_auto: "🌐 Auto (Móvil)", btn_convidar: "🔗 Invitar",
+    lock_titulo: "🔒 SinalLivre Bloqueado", lock_desc: "Ingresa tu PIN de 4 dígitos para desbloquear:", lock_btn: "🔓 Desbloquear",
+    ph_u_nome: "Tu @usuario (ej: juan, oficina)", ph_u_pin: "PIN (4 números)", ph_busca: "🔍 Filtrar...", ph_txt: "Escribe tu mensaje...", ph_g_nome: "Ej: equipo, familia, soporte", ph_g_senha: "Contraseña de sala (opcional)", ph_p_user: "@usuario", ph_nota: "Anota teléfonos, claves, notas...", ph_c_val: "Escribe un número", ph_cod_pro: "Código PRO (opcional)",
+    banner_ad: "📢 ANUNCIO: Espacio Patrocinado | Desbloquea Voz, Video, LoRa y quita anuncios por US$ 9.90 único (pestaña PRO)",
+    btn_instalar: "📲 INSTALAR SINALLIVRE COMO APLICACIÓN (OFFLINE)",
+    nav_chat: "💬 Chat", nav_salas: "🏢 Salas", nav_radio: "📡 Radio/GPS", nav_guia: "📘 Guía", nav_notas: "📒 Notas", nav_calc: "🧮 Calc", nav_sol: "☀️ Sol",
+    login_titulo: "📡 Comunicación Universal — Smartphones y Celulares de Teclas",
+    login_desc: "Funciona en cualquier navegador (Android, iPhone, KaiOS, teléfonos básicos, PC) para escuelas, empresas y emergencias SOS.",
+    btn_ja_tenho: "🔑 Ya Tengo Cuenta", btn_criar_conta: "✨ Crear Cuenta",
+    hint_entrar: "Ingresa tu @usuario y PIN de 4 dígitos:",
+    hint_criar: "Elige un @usuario nuevo y crea un PIN de 4 dígitos:",
+    btn_entrar: "ENTRAR", btn_cadastrar: "CREAR CUENTA",
+    btn_ler_guia: "📘 Guía para Teléfonos de Teclas y SOS",
+    lbl_canais: "Canales:", btn_limpar: "Limpiar",
+    btn_sos_geral: "🚨 SOS / PÁNICO", btn_sos_mulher: "💜 SOS MUJER",
+    btn_encerrar: "Finalizar Llamada",
+    grp_titulo: "🏢 Salas de Escuelas, Equipos y Familia",
+    grp_desc: "Crea salas privadas (#nombre) con o sin contraseña para grupos o familia.",
+    grp_criar_lbl: "Crear o Entrar a Sala (#nombre):", btn_abrir_sala: "➕ Crear / Abrir Sala",
+    grp_modelos: "Atajos Rápidos:", grp_priv_lbl: "Chat Privado (1 a 1):",
+    btn_conversar: "💬 Abrir", grp_salvos: "Salas Guardadas:",
+    hw_titulo: "📡 Recursos del Equipo y Radio",
+    btn_gps: "📍 Enviar Ubicación GPS / Red",
+    btn_lanterna: "🔦 Linterna Señalizadora",
+    btn_bussola: "🧭 Revisar Brújula / Sensores",
+    hw_pro_lbl: "Funciones Plan PRO (US$ 9.90 Único):",
+    guia_titulo: "📘 Compatibilidad y Ahorro de Datos",
+    cad_titulo: "📒 Bloc de Notas Offline",
+    btn_salvar_nota: "💾 Guardar", btn_enviar_nota: "📤 Enviar al Chat",
+    calc_titulo: "🧮 Calculadora Rápida",
+    pro_titulo: "⭐ SinalLivre PRO — US$ 9.90 Pago Único Vitalicio",
+    pix_titulo: "🇧🇷 Brasil — Pix (R$ 49,90 Único):",
+    btn_pix: "📋 Copiar Clave Pix",
+    intl_titulo: "🌍 Clientes Internacionales / Soporte Directo:",
+    intl_desc: "Habla con nuestro soporte para pagar por PayPal, Wise o Tarjeta y recibir tu código PRO al instante:",
+    btn_sup_wpp: "💬 Soporte WhatsApp",
+    btn_sup_email: "✉️ Soporte Correo",
+    btn_ativar: "🔓 ACTIVAR PRO AHORA", btn_sair: "🚪 Salir"
+  },
+  fr: {
+    opt_auto: "🌐 Auto (Mobile)", btn_convidar: "🔗 Inviter",
+    lock_titulo: "🔒 SinalLivre Verrouillé", lock_desc: "Entrez votre code PIN à 4 chiffres :", lock_btn: "🔓 Déverrouiller",
+    ph_u_nome: "Votre @pseudo (ex: jean, bureau)", ph_u_pin: "Code PIN (4 chiffres)", ph_busca: "🔍 Filtrer...", ph_txt: "Écrivez votre message...", ph_g_nome: "Ex: equipe, famille, bureau", ph_g_senha: "Mot de passe du salon (optionnel)", ph_p_user: "@pseudo", ph_nota: "Notez numéros, mots de passe...", ph_c_val: "Entrez un nombre", ph_cod_pro: "Code PRO (optionnel)",
+    banner_ad: "📢 PUB : Débloquez Voix, Vidéo, LoRa et supprimez les pubs pour 9,90 $ à vie (onglet PRO)",
+    btn_instalar: "📲 INSTALLER SINALLIVRE (HORS LIGNE)",
+    nav_chat: "💬 Chat", nav_salas: "🏢 Salons", nav_radio: "📡 Radio/GPS", nav_guia: "📘 Guide", nav_notas: "📒 Notes", nav_calc: "🧮 Calc", nav_sol: "☀️ Soleil",
+    login_titulo: "📡 Messagerie Universelle — Smartphones & Téléphones à Touches",
+    login_desc: "Fonctionne sur tout navigateur (Android, iPhone, KaiOS, téléphones simples, PC) avec économie extrême de données.",
+    btn_ja_tenho: "🔑 Connexion", btn_criar_conta: "✨ Nouveau Compte",
+    hint_entrar: "Entrez votre @pseudo et votre code PIN à 4 chiffres :",
+    hint_criar: "Choisissez un @pseudo et un code PIN à 4 chiffres :",
+    btn_entrar: "SE CONNECTER", btn_cadastrar: "CRÉER UN COMPTE",
+    btn_ler_guia: "📘 Guide Téléphones à Touches & SOS",
+    lbl_canais: "Canaux :", btn_limpar: "Effacer",
+    btn_sos_geral: "🚨 SOS / PANIQUE", btn_sos_mulher: "💜 SOS FEMMES",
+    btn_encerrar: "Raccrocher",
+    grp_titulo: "🏢 Salons Écoles, Équipes & Famille",
+    grp_desc: "Créez des salons privés (#nom) avec ou sans mot de passe.",
+    grp_criar_lbl: "Créer ou Rejoindre (#nom) :", btn_abrir_sala: "➕ Ouvrir le Salon",
+    grp_modelos: "Raccourcis :", grp_priv_lbl: "Message Privé (1 à 1) :",
+    btn_conversar: "💬 Ouvrir", grp_salvos: "Salons Enregistrés :",
+    hw_titulo: "📡 Matériel & Radio",
+    btn_gps: "📍 Envoyer Position GPS / Réseau",
+    btn_lanterna: "🔦 Lampe Torche",
+    btn_bussola: "🧭 Boussole / Capteurs",
+    hw_pro_lbl: "Fonctions PRO (9,90 $ à vie) :",
+    guia_titulo: "📘 Compatibilité & Économie de Données",
+    cad_titulo: "📒 Bloc-notes Hors Ligne",
+    btn_salvar_nota: "💾 Enregistrer", btn_enviar_nota: "📤 Envoyer au Chat",
+    calc_titulo: "🧮 Calculatrice Rapide",
+    pro_titulo: "⭐ SinalLivre PRO — 9,90 $ Licence à Vie",
+    pix_titulo: "🇧🇷 Brésil — Pix (49,90 R$) :",
+    btn_pix: "📋 Copier la Clé Pix",
+    intl_titulo: "🌍 Support International :",
+    intl_desc: "Contactez le support pour payer via PayPal, Wise ou Carte et recevoir votre code PRO :",
+    btn_sup_wpp: "💬 Support WhatsApp",
+    btn_sup_email: "✉️ Support E-mail",
+    btn_ativar: "🔓 ACTIVER PRO", btn_sair: "🚪 Déconnexion"
+  },
+  de: {
+    opt_auto: "🌐 Auto (Gerät)", btn_convidar: "🔗 Einladen",
+    lock_titulo: "🔒 SinalLivre Gesperrt", lock_desc: "4-stellige PIN zum Entsperren eingeben:", lock_btn: "🔓 Entsperren",
+    ph_u_nome: "Dein @Name (z.B. max, buero)", ph_u_pin: "4-stellige PIN", ph_busca: "🔍 Filtern...", ph_txt: "Nachricht eingeben...", ph_g_nome: "Z.B. team, familie, buero", ph_g_senha: "Raumpasswort (optional)", ph_p_user: "@name", ph_nota: "Nummern, Passwörter, Notizen...", ph_c_val: "Zahl eingeben", ph_cod_pro: "PRO-Code (optional)",
+    banner_ad: "📢 WERBUNG: Sprache, Video, LoRa freischalten & Werbung entfernen für 9,90 $ einmalig (PRO-Tab)",
+    btn_instalar: "📲 SINALLIVRE ALS APP INSTALLIEREN (OFFLINE)",
+    nav_chat: "💬 Chat", nav_salas: "🏢 Räume", nav_radio: "📡 Funk/GPS", nav_guia: "📘 Hilfe", nav_notas: "📒 Notizen", nav_calc: "🧮 Rechner", nav_sol: "☀️ Sonne",
+    login_titulo: "📡 Universeller Chat — Smartphones & Tastenhandys",
+    login_desc: "Läuft in jedem Browser (Android, iPhone, KaiOS, Tastenhandys, PC) mit extrem geringem Datenverbrauch.",
+    btn_ja_tenho: "🔑 Anmelden", btn_criar_conta: "✨ Neues Konto",
+    hint_entrar: "Gib deinen @Benutzernamen und deine 4-stellige PIN ein:",
+    hint_criar: "Wähle einen @Benutzernamen und eine 4-stellige PIN:",
+    btn_entrar: "ANMELDEN", btn_cadastrar: "KONTO ERSTELLEN",
+    btn_ler_guia: "📘 Anleitung für Tastenhandys & SOS",
+    lbl_canais: "Kanäle:", btn_limpar: "Leeren",
+    btn_sos_geral: "🚨 SOS / NOTRUF", btn_sos_mulher: "💜 FRAUEN-SOS",
+    btn_encerrar: "Anruf beenden",
+    grp_titulo: "🏢 Räume für Schulen, Teams & Familie",
+    grp_desc: "Erstelle geschützte Räume (#name) mit oder ohne Passwort.",
+    grp_criar_lbl: "Raum erstellen oder beitreten (#name):", btn_abrir_sala: "➕ Raum öffnen",
+    grp_modelos: "Schnellwahl:", grp_priv_lbl: "Direktnachricht (1-zu-1):",
+    btn_conversar: "💬 Öffnen", grp_salvos: "Gespeicherte Räume:",
+    hw_titulo: "📡 Gerätefunktionen & Funk",
+    btn_gps: "📍 GPS / Netzwerk-Standort senden",
+    btn_lanterna: "🔦 Signallampe",
+    btn_bussola: "🧭 Kompass / Sensoren prüfen",
+    hw_pro_lbl: "PRO-Funktionen (9,90 $ einmalig):",
+    guia_titulo: "📘 Kompatibilität & Datensparmodus",
+    cad_titulo: "📒 Offline-Notizblock",
+    btn_salvar_nota: "💾 Speichern", btn_enviar_nota: "📤 In Chat senden",
+    calc_titulo: "🧮 Schnellrechner",
+    pro_titulo: "⭐ SinalLivre PRO — 9,90 $ Lebenslange Lizenz",
+    pix_titulo: "🇧🇷 Brasilien — Pix (49,90 R$):",
+    btn_pix: "📋 Pix-Schlüssel kopieren",
+    intl_titulo: "🌍 Internationaler Support:",
+    intl_desc: "Kontaktiere unseren Support für PayPal, Wise oder Kartenzahlung und deinen PRO-Code:",
+    btn_sup_wpp: "💬 WhatsApp-Support",
+    btn_sup_email: "✉️ E-Mail-Support",
+    btn_ativar: "🔓 PRO AKTIVIEREN", btn_sair: "🚪 Abmelden"
+  },
+  it: {
+    opt_auto: "🌐 Auto (Telefono)", btn_convidar: "🔗 Invita",
+    lock_titulo: "🔒 SinalLivre Bloccato", lock_desc: "Inserisci il PIN a 4 cifre per sbloccare:", lock_btn: "🔓 Sblocca",
+    ph_u_nome: "Il tuo @nome (es: marco, ufficio)", ph_u_pin: "PIN (4 cifre)", ph_busca: "🔍 Filtra...", ph_txt: "Scrivi il tuo messaggio...", ph_g_nome: "Es: team, famiglia, ufficio", ph_g_senha: "Password stanza (opzionale)", ph_p_user: "@nome", ph_nota: "Annota numeri, password, note...", ph_c_val: "Inserisci un numero", ph_cod_pro: "Codice PRO (opzionale)",
+    banner_ad: "📢 PUBBLICITÀ: Sblocca Voce, Video, LoRa e rimuovi annunci a 9,90 $ una tantum (scheda PRO)",
+    btn_instalar: "📲 INSTALLA SINALLIVRE COME APP (OFFLINE)",
+    nav_chat: "💬 Chat", nav_salas: "🏢 Stanze", nav_radio: "📡 Radio/GPS", nav_guia: "📘 Guida", nav_notas: "📒 Note", nav_calc: "🧮 Calc", nav_sol: "☀️ Sole",
+    login_titulo: "📡 Chat Universale — Smartphone e Cellulari a Tasti",
+    login_desc: "Funziona su qualsiasi browser (Android, iPhone, KaiOS, telefoni a tasti, PC) con consumo dati minimo.",
+    btn_ja_tenho: "🔑 Ho già un account", btn_criar_conta: "✨ Crea Account",
+    hint_entrar: "Inserisci il tuo @nome e il PIN a 4 cifre:",
+    hint_criar: "Scegli un nuovo @nome e crea un PIN a 4 cifre:",
+    btn_entrar: "ACCEDI", btn_cadastrar: "CREA ACCOUNT",
+    btn_ler_guia: "📘 Guida Telefoni a Tasti e SOS",
+    lbl_canais: "Canali:", btn_limpar: "Pulisci",
+    btn_sos_geral: "🚨 SOS / PANICO", btn_sos_mulher: "💜 SOS DONNA",
+    btn_encerrar: "Termina Chiamata",
+    grp_titulo: "🏢 Stanze per Scuole, Team e Famiglia",
+    grp_desc: "Crea stanze private (#nome) con o senza password.",
+    grp_criar_lbl: "Crea o Entra nella Stanza (#nome):", btn_abrir_sala: "➕ Apri Stanza",
+    grp_modelos: "Scorciatoie:", grp_priv_lbl: "Chat Privata (1 a 1):",
+    btn_conversar: "💬 Apri", grp_salvos: "Stanze Salvate:",
+    hw_titulo: "📡 Risorse Dispositivo e Radio",
+    btn_gps: "📍 Invia Posizione GPS / Rete",
+    btn_lanterna: "🔦 Torcia Segnalazione",
+    btn_bussola: "🧭 Controlla Bussola / Sensori",
+    hw_pro_lbl: "Funzioni Piano PRO (9,90 $ una tantum):",
+    guia_titulo: "📘 Compatibilità e Risparmio Dati",
+    cad_titulo: "📒 Blocco Note Offline",
+    btn_salvar_nota: "💾 Salva", btn_enviar_nota: "📤 Invia in Chat",
+    calc_titulo: "🧮 Calcolatrice Rapida",
+    pro_titulo: "⭐ SinalLivre PRO — 9,90 $ Licenza a Vita",
+    pix_titulo: "🇧🇷 Brasile — Pix (49,90 R$):",
+    btn_pix: "📋 Copia Chiave Pix",
+    intl_titulo: "🌍 Supporto Internazionale:",
+    intl_desc: "Contatta il supporto per pagare con PayPal, Wise o Carta e ricevere il codice PRO:",
+    btn_sup_wpp: "💬 Supporto WhatsApp",
+    btn_sup_email: "✉️ Supporto E-mail",
+    btn_ativar: "🔓 ATTIVA PRO ORA", btn_sair: "🚪 Esci"
+  }
+};
+
+function $(id){ return document.getElementById(id); }
+function getStore(k, def){ try{ var v = localStorage.getItem(k); return v !== null ? v : def; }catch(e){ return def; } }
+function setStore(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+function detectarIdiomaDispositivo(){
+  var lista = [];
+  try{
+    if(navigator.languages && navigator.languages.length){
+      for(var i=0; i<navigator.languages.length; i++) lista.push(navigator.languages[i]);
+    }
+    if(navigator.language) lista.push(navigator.language);
+    if(navigator.userLanguage) lista.push(navigator.userLanguage);
+  }catch(e){}
+  for(var j=0; j<lista.length; j++){
+    var code = String(lista[j] || "").toLowerCase().split("-")[0].split("_")[0];
+    if(I18N[code]) return code;
+  }
+  return lista.length > 0 ? "en" : "pt";
+}
+
+var preferenciaIdioma = getStore("sl_lang", "auto");
+var idiomaAtual = preferenciaIdioma === "auto" ? detectarIdiomaDispositivo() : (I18N[preferenciaIdioma] ? preferenciaIdioma : detectarIdiomaDispositivo());
+var modoLoginAtual = "entrar";
+
+function mudarIdioma(escolha){
+  if(escolha !== "auto" && !I18N[escolha]) escolha = "auto";
+  preferenciaIdioma = escolha;
+  setStore("sl_lang", escolha);
+  var lang = escolha === "auto" ? detectarIdiomaDispositivo() : escolha;
+  idiomaAtual = lang;
+  if($("sel-idioma")) $("sel-idioma").value = escolha;
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  var base = I18N.pt, dic = I18N[lang];
+  if($("opt-idioma-auto")){
+    $("opt-idioma-auto").innerText = (dic.opt_auto || base.opt_auto) + " • " + lang.toUpperCase();
+  }
+  var els = document.querySelectorAll("[data-i18n]");
+  for(var i=0; i<els.length; i++){
+    var k = els[i].getAttribute("data-i18n");
+    els[i].innerText = dic[k] || base[k] || els[i].innerText;
+  }
+  var phEls = document.querySelectorAll("[data-i18n-placeholder]");
+  for(var p=0; p<phEls.length; p++){
+    var pk = phEls[p].getAttribute("data-i18n-placeholder");
+    phEls[p].placeholder = dic[pk] || base[pk] || phEls[p].placeholder;
+  }
+  modoLogin(modoLoginAtual);
+}
+
+window.addEventListener("languagechange", function(){
+  if(preferenciaIdioma === "auto") mudarIdioma("auto");
+});
+
+function modoLogin(modo){
+  modoLoginAtual = modo;
+  var dic = I18N[idiomaAtual] || I18N.pt;
+  if(modo === "entrar"){
+    $("tab-entrar-existente").className = "btn-primary";
+    $("tab-criar-nova").className = "";
+    $("aviso-modo-login").innerText = dic.hint_entrar || I18N.pt.hint_entrar;
+    $("btn-submit-login").innerText = dic.btn_entrar || I18N.pt.btn_entrar;
+  } else {
+    $("tab-criar-nova").className = "btn-primary";
+    $("tab-entrar-existente").className = "";
+    $("aviso-modo-login").innerText = dic.hint_criar || I18N.pt.hint_criar;
+    $("btn-submit-login").innerText = dic.btn_cadastrar || I18N.pt.btn_cadastrar;
+  }
+}
+
+var eu = getStore("sl_user", "");
+var pro = getStore("sl_pro", "0") === "1";
+var somAtivo = getStore("sl_som", "1") !== "0";
+var htAtivo = getStore("sl_ht", "0") === "1" && pro;
+var favs = JSON.parse(getStore("sl_favs", '["TODOS"]'));
+var meusGrupos = JSON.parse(getStore("sl_grupos", "[]"));
+var filaOffline = JSON.parse(getStore("sl_fila", "[]"));
+var msgsLocaisRadio = JSON.parse(getStore("sl_radio_msgs", "[]"));
+var dbOnline = true;
+
+var chavesVistas = {};
+var sinaisVistos = {};
+var pc = null, localStream = null, timer = null, audioCtx = null;
+var torchTrack = null, torchOn = false;
+var btDevice = null, btCharWrite = null;
+var deferredPrompt = null;
+
+if("serviceWorker" in navigator){
+  try{ navigator.serviceWorker.register("./sw.js"); }catch(e){}
+}
+
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredPrompt = e;
+  $("btn-instalar").className = "inst-ban";
+});
+
+function instalarPWA(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(res){
+    if(res && res.outcome === "accepted") $("btn-instalar").className = "inst-ban hide";
+    deferredPrompt = null;
+  });
+}
+
+function copiarLinkConvite(){
+  var base = window.location.href.split("?")[0].split("#")[0];
+  var destAtual = normalizarDestino($("destino") ? $("destino").value : "TODOS");
+  var urlConvite = base;
+  if(destAtual.charAt(0) === "#"){
+    urlConvite += "?sala=" + encodeURIComponent(destAtual.slice(1));
+  } else if(eu){
+    urlConvite += "?para=" + encodeURIComponent(eu);
+  }
+  if(navigator.share){
+    navigator.share({title: "SinalLivre", text: "Entre no chat leve SinalLivre:", url: urlConvite}).catch(function(){});
+    return;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(urlConvite).then(function(){
+      alert("🔗 Link copiado!\n\n" + urlConvite + "\n\nCole no WhatsApp ou SMS para enviar aos amigos.");
+    }).catch(function(){
+      prompt("Copie o link abaixo para enviar aos amigos:", urlConvite);
+    });
+  } else {
+    prompt("Copie o link abaixo para enviar aos amigos:", urlConvite);
+  }
+}
+
+function aplicarParametrosURL(){
+  try{
+    var qs = window.location.search || "";
+    if(!qs) return;
+    var mSala = qs.match(/[?&]sala=([^&]+)/);
+    var mPara = qs.match(/[?&]para=([^&]+)/);
+    if(mSala && mSala[1]){
+      var sala = "#" + decodeURIComponent(mSala[1]).toLowerCase().replace(/[^a-z0-9_]/g,"");
+      if(sala.length > 1){
+        if(meusGrupos.indexOf(sala) === -1){
+          meusGrupos.push(sala);
+          setStore("sl_grupos", JSON.stringify(meusGrupos));
+        }
+        addFav(sala);
+        $("destino").value = sala;
+      }
+    } else if(mPara && mPara[1]){
+      var alvo = normalizarDestino(decodeURIComponent(mPara[1]));
+      if(alvo !== "TODOS" && alvo !== eu){
+        addFav(alvo);
+        $("destino").value = alvo;
+      }
+    }
+  }catch(e){}
+}
+
+function verificarHardware(){
+  if(navigator.mediaDevices && navigator.mediaDevices.enumerateDevices){
+    navigator.mediaDevices.enumerateDevices().then(function(devs){
+      for(var i=0; i<devs.length; i++){
+        if(devs[i].kind === "videoinput") CAP.camera = true;
+      }
+      atualizarVisualPro();
+    }).catch(function(){ atualizarVisualPro(); });
+  } else {
+    atualizarVisualPro();
+  }
+}
+
+function exigirPro(nome){
+  if(pro) return true;
+  if(confirm('🔒 "' + nome + '" — SinalLivre PRO (R$ 49,90 / US$ 9.90).\n\nAbrir aba PRO?')){
+    tab("pro");
+  }
+  return false;
+}
+
+function atualizarVisualPro(){
+  var modoLabel = CAP.isFeaturePhone ? "📟 Modo Aparelho de Botão" : "📱 Sync Delta Ativo";
+  $("perfil-hw").innerText = modoLabel + (dbOnline ? " • Online" : " • Offline");
+
+  var resumoHw = "GPS/Rede: " + (CAP.gps ? "OK" : "Manual") +
+    " | Voz/Vídeo: " + (CAP.webrtc ? (CAP.camera ? "Voz + Vídeo" : "Só Voz") : "Não suportado neste aparelho") +
+    " | Bluetooth LoRa: " + (CAP.bluetooth ? "Disponível" : "Não suportado");
+  if($("hw-cap-aviso")) $("hw-cap-aviso").innerText = resumoHw;
+
+  if(pro){
+    $("ad").className = "pro-ban hide";
+    $("btn-voz-call").innerText = CAP.webrtc ? "📞 Voz" : "📞 N/D";
+    $("btn-vid-call").innerText = (CAP.webrtc && CAP.camera) ? "📹 Vídeo" : "📹 S/Câm";
+    $("btn-lora-send").innerText = CAP.bluetooth ? "📡 LoRa" : "📡 N/D";
+    $("btn-voz-ht").innerText = CAP.tts ? ("📻 Rádio Falante: " + (htAtivo ? "ON" : "OFF")) : "📻 Voz não suportada";
+    $("btn-bt-on").innerText = CAP.bluetooth ? "🔗 Parear Placa LoRa / BT" : "🔗 Bluetooth não suportado";
+  } else {
+    $("ad").className = "pro-ban";
+    $("btn-voz-call").innerText = "📞 Voz 🔒";
+    $("btn-vid-call").innerText = "📹 Vídeo 🔒";
+    $("btn-lora-send").innerText = "📡 LoRa 🔒";
+    $("btn-voz-ht").innerText = "📻 Rádio Falante (PRO) 🔒";
+    $("btn-bt-on").innerText = "🔗 Parear LoRa (PRO) 🔒";
+  }
+}
+
+function atualizarStatus(){
+  $("st-user").innerHTML = eu ? ("👤 <b>" + eu + "</b> " + (pro ? "[PRO]" : "")) : "👤 Visitante";
+  $("st-net").innerText = (navigator.onLine !== false) ? "🌐 Online" : "📴 Offline";
+  $("st-db").innerText = dbOnline ? "🗄️ DB: Nuvem" : "🗄️ DB: Local";
+  $("st-fila").innerText = "📥 Fila: " + filaOffline.length;
+  atualizarVisualPro();
+}
+window.addEventListener("online", function(){ atualizarStatus(); processarFila(); });
+window.addEventListener("offline", atualizarStatus);
+
+function falar(texto){
+  if(!pro || !htAtivo || !CAP.tts) return;
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(texto);
+    u.lang = idiomaAtual === "pt" ? "pt-BR" : idiomaAtual;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function tocar(tipo){
+  if(!somAtivo) return;
+  try{
+    if(navigator.vibrate) navigator.vibrate(tipo === "sos" ? [350,100,350,100,600] : [120]);
+    if(!CAP.audioCtx) return;
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    var now = audioCtx.currentTime;
+    var seq = tipo === "sos" ? [880, 1150, 880, 1150] : tipo === "chamada" ? [650, 820] : [540];
+    for(var i=0; i<seq.length; i++){
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.frequency.setValueAtTime(seq[i], now + i * 0.15);
+      gain.gain.setValueAtTime(0.15, now + i * 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.15 + 0.13);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.15);
+      osc.stop(now + i * 0.15 + 0.14);
+    }
+  }catch(e){}
+}
+
+function toggleSom(){
+  somAtivo = !somAtivo;
+  setStore("sl_som", somAtivo ? "1" : "0");
+  $("btn-som").innerText = "🔔 Alerta Sonoro & Vibração: " + (somAtivo ? "ON" : "OFF");
+  if(somAtivo) tocar("msg");
+}
+
+function toggleHT(){
+  if(!CAP.tts) return alert("Este navegador/aparelho não possui leitura de voz integrada.");
+  if(!exigirPro("Rádio Falante / Intercom")) return;
+  htAtivo = !htAtivo;
+  setStore("sl_ht", htAtivo ? "1" : "0");
+  atualizarVisualPro();
+  if(htAtivo) falar("Rádio falante ligado");
+}
+
+function sol(){
+  document.body.className = document.body.className === "sol" ? "" : "sol";
+}
+
+function renderFavs(){
+  var atual = normalizarDestino($("destino") ? $("destino").value : "TODOS");
+  var html = "";
+  for(var i=0; i<favs.length; i++){
+    var ativoCls = favs[i] === atual ? ' class="canal-ativo"' : '';
+    html += '<button' + ativoCls + ' onclick="setDest(\'' + favs[i] + '\')">' + esc(favs[i]) + '</button>';
+  }
+  $("lista-favs").innerHTML = html;
+}
+function setDest(d){
+  $("destino").value = d;
+  renderFavs();
+  renderizarDadosMensagens(cacheMensagens);
+  lerMsgs(true);
+  if(window.innerWidth < 820) tab("chat");
+  $("txt").focus();
+}
+function addFav(d){
+  if(!d || d === eu) return;
+  if(favs.indexOf(d) === -1){
+    favs.push(d);
+    if(favs.length > 15) favs.splice(1, 1);
+    setStore("sl_favs", JSON.stringify(favs));
+    renderFavs();
+  }
+}
+function limparFavs(){
+  favs = ["TODOS"].concat(meusGrupos);
+  setStore("sl_favs", JSON.stringify(favs));
+  renderFavs();
+}
+
+function renderGrupos(){
+  var el = $("lista-grupos");
+  if(!meusGrupos.length){
+    el.innerHTML = "<p class='tag-info'>Nenhuma sala salva ainda.</p>";
+    return;
+  }
+  var html = "";
+  for(var i=0; i<meusGrupos.length; i++){
+    var g = meusGrupos[i];
+    html += '<div class="grupo-item"><span><b>' + esc(g) + '</b></span><div>' +
+      '<button style="width:auto;padding:4px 8px;font-size:11.5px" class="btn-primary" onclick="setDest(\'' + g + '\')">Abrir</button> ' +
+      '<button style="width:auto;padding:4px 8px;font-size:11.5px;background:#475569" onclick="sairGrupo(\'' + g + '\')">Sair</button>' +
+      '</div></div>';
+  }
+  el.innerHTML = html;
+}
+
+function atalhoGrupo(nome){
+  $("g-nome").value = nome;
+  $("g-senha").focus();
+}
+
+function criarOuEntrarGrupo(){
+  var nome = $("g-nome").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
+  var senha = $("g-senha").value.trim();
+  if(!nome) return alert("Digite um nome para a sala.");
+  var tagGrupo = "#" + nome;
+
+  fb("grupos/" + nome, "GET", null, function(existente){
+    if(existente && !existente.erro){
+      if(existente.senha && existente.senha !== senha){
+        return alert("Esta sala exige senha! Digite a senha correta.");
+      }
+      finalizarEntradaGrupo(tagGrupo);
+    } else {
+      fb("grupos/" + nome, "PUT", {nome: tagGrupo, senha: senha || "", criado_por: eu, criado_em: Date.now()}, function(){
+        finalizarEntradaGrupo(tagGrupo);
+      });
+    }
+  });
+}
+
+function finalizarEntradaGrupo(tagGrupo){
+  if(meusGrupos.indexOf(tagGrupo) === -1){
+    meusGrupos.push(tagGrupo);
+    setStore("sl_grupos", JSON.stringify(meusGrupos));
+  }
+  addFav(tagGrupo);
+  renderGrupos();
+  $("g-nome").value = "";
+  $("g-senha").value = "";
+  setDest(tagGrupo);
+  enviar("texto", "👋 " + eu + " entrou em " + tagGrupo);
+}
+
+function sairGrupo(tagGrupo){
+  meusGrupos = meusGrupos.filter(function(g){ return g !== tagGrupo; });
+  favs = favs.filter(function(f){ return f !== tagGrupo; });
+  setStore("sl_grupos", JSON.stringify(meusGrupos));
+  setStore("sl_favs", JSON.stringify(favs));
+  renderGrupos();
+  renderFavs();
+  if($("destino").value === tagGrupo) setDest("TODOS");
+}
+
+function abrirPrivado(){
+  var p = $("p-user").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
+  if(!p) return alert("Digite o @apelido.");
+  p = "@" + p;
+  addFav(p);
+  $("p-user").value = "";
+  setDest(p);
+}
+
+function tabLoginGuia(){
+  $("v-login").className = "box hide";
+  $("v-app").className = "grid";
+  $("t-chat").className = "box hide";
+  $("t-guia").className = "box";
+}
+
+function tab(t){
+  if(!eu && t !== "guia"){
+    $("v-app").className = "grid hide";
+    $("v-login").className = "box";
+    return;
+  }
+  var navBtns = document.querySelectorAll(".nav button");
+  for(var i=0; i<navBtns.length; i++){
+    navBtns[i].className = navBtns[i].className.replace("ativo","").trim();
+  }
+  if($("b-"+t)) $("b-"+t).className += " ativo";
+
+  var abas = ["chat","grp","hw","guia","cad","calc","pro"];
+  if(window.innerWidth < 820){
+    for(var j=0; j<abas.length; j++) $("t-"+abas[j]).className = "box hide";
+    $("t-"+t).className = "box";
+  } else {
+    $("t-chat").className = "box";
+    for(var k=1; k<abas.length; k++) $("t-"+abas[k]).className = "box hide";
+    if(t !== "chat") $("t-"+t).className = "box";
+  }
+}
+
+function fb(caminho, metodo, dados, cb){
+  try{
+    var xhr = new XMLHttpRequest();
+    xhr.open(metodo || "GET", URL_FB + "/" + caminho + ".json", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.timeout = 9000;
+    xhr.onreadystatechange = function(){
+      if(xhr.readyState === 4){
+        if(xhr.status >= 200 && xhr.status < 300){
+          dbOnline = true;
+          somarBytes(xhr.responseText ? xhr.responseText.length : 0);
+          var resp = null;
+          try{ resp = JSON.parse(xhr.responseText); }catch(e){}
+          if(cb) cb(resp);
+        } else {
+          dbOnline = false;
+          if(cb) cb({erro: true, status: xhr.status});
+        }
+      }
+    };
+    xhr.onerror = function(){ dbOnline = false; if(cb) cb({erro: true}); };
+    xhr.ontimeout = function(){ dbOnline = false; if(cb) cb({erro: true}); };
+    xhr.send(dados ? JSON.stringify(dados) : null);
+  }catch(e){
+    dbOnline = false;
+    if(cb) cb({erro: true});
+  }
+}
+
+function entrar(){
+  var n = $("u-nome").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
+  var p = $("u-pin").value.trim();
+  if(!n || p.length !== 4) return alert("Informe um @apelido válido e um PIN de 4 números.");
+  var chaveUser = n;
+  var apelidoCompleto = "@" + n;
+
+  fb("usuarios/" + chaveUser, "GET", null, function(user){
+    if(user && user.erro){
+      var contasLocais = JSON.parse(getStore("sl_local_users", "{}"));
+      if(modoLoginAtual === "entrar"){
+        if(contasLocais[chaveUser] && contasLocais[chaveUser].pin !== p){
+          return alert("PIN incorreto!");
+        }
+        pro = !!(contasLocais[chaveUser] && contasLocais[chaveUser].pro);
+        concluirLogin(apelidoCompleto);
+      } else {
+        contasLocais[chaveUser] = {apelido: apelidoCompleto, pin: p, pro: false};
+        setStore("sl_local_users", JSON.stringify(contasLocais));
+        pro = false;
+        concluirLogin(apelidoCompleto);
+      }
+      return;
+    }
+
+    if(modoLoginAtual === "entrar"){
+      if(!user || !user.pin){
+        return alert("Conta não encontrada! Clique em 'Criar Conta Nova' se for seu primeiro acesso.");
+      }
+      if(user.pin !== p) return alert("PIN incorreto para este apelido!");
+      pro = !!user.pro;
+      concluirLogin(apelidoCompleto);
+    } else {
+      if(user && user.pin){
+        return alert("Este @apelido já existe! Escolha outro ou clique em 'Já Tenho Conta'.");
+      }
+      fb("usuarios/" + chaveUser, "PUT", {apelido: apelidoCompleto, pin: p, pro: false}, function(salvo){
+        if(!salvo || salvo.erro) return alert("Erro ao cadastrar usuário.");
+        pro = false;
+        concluirLogin(apelidoCompleto);
+      });
+    }
+  });
+}
+
+function concluirLogin(apelidoCompleto){
+  eu = apelidoCompleto;
+  var pinDigitado = $("u-pin") ? $("u-pin").value.trim() : "";
+  if(pinDigitado.length === 4) setStore("sl_pin_lock", pinDigitado);
+  setStore("sl_user", eu);
+  setStore("sl_pro", pro ? "1" : "0");
+  iniciarApp();
+}
+
+function bloquearTela(){
+  if(!eu) return alert("Entre na sua conta primeiro.");
+  if(!getStore("sl_pin_lock", "")) return alert("Saia e entre novamente com seu PIN para ativar o bloqueio rápido.");
+  $("unlock-pin").value = "";
+  $("lock-screen").className = "lock-overlay";
+  $("unlock-pin").focus();
+}
+
+function desbloquearTela(){
+  var p = $("unlock-pin").value.trim();
+  if(p === getStore("sl_pin_lock", "")){
+    $("lock-screen").className = "lock-overlay hide";
+  } else {
+    alert("PIN incorreto!");
+  }
+}
+
+function sair(){
+  try{ localStorage.removeItem("sl_user"); localStorage.removeItem("sl_pro"); }catch(e){}
+  location.reload();
+}
+
+function iniciarApp(){
+  $("v-login").className = "box hide";
+  $("v-app").className = "grid";
+  $("btn-som").innerText = "🔔 Alerta Sonoro & Vibração: " + (somAtivo ? "ON" : "OFF");
+  $("nota").value = getStore("sl_nota", "");
+  aplicarParametrosURL();
+  renderFavs();
+  renderGrupos();
+  verificarHardware();
+  atualizarStatus();
+  if(window.innerWidth >= 820) $("t-grp").className = "box";
+  renderizarDadosMensagens(cacheMensagens);
+  processarFila();
+  lerMsgs(false);
+  var intervalo = (CAP.isFeaturePhone || detectarRoamingAutomatico() || !estaNoWiFi()) ? 10000 : 5000;
+  timer = setInterval(function(){ processarFila(); lerMsgs(false); }, intervalo);
+}
+
+function processarFila(){
+  if(!filaOffline.length || navigator.onLine === false) return;
+  var item = filaOffline[0];
+  fb("mensagens", "POST", item, function(ok){
+    if(ok && !ok.erro){
+      filaOffline.shift();
+      setStore("sl_fila", JSON.stringify(filaOffline));
+      if(ok.name){
+        cacheMensagens[ok.name] = item;
+        ultimaChaveFb = ok.name;
+        setStore("sl_last_key", ultimaChaveFb);
+        limparCacheAntigo();
+      }
+      atualizarStatus();
+      renderizarDadosMensagens(cacheMensagens);
+      if(filaOffline.length) processarFila();
+    }
+  });
+}
+
+function normalizarDestino(raw){
+  var d = (raw || "TODOS").trim().toLowerCase();
+  if(d === "todos" || d === "") return "TODOS";
+  if(d.charAt(0) === "#" || d.charAt(0) === "@") return d;
+  return "@" + d;
+}
+
+var cacheMensagens = JSON.parse(getStore("sl_cache_msgs", "{}"));
+var ultimaChaveFb = getStore("sl_last_key", "");
+var bytesTrafegados = 0;
+var naoLidasCount = 0;
+var replyAtual = null;
+
+function somarBytes(n){
+  bytesTrafegados += (n || 0);
+  if($("medidor-kb")){
+    var kb = (bytesTrafegados / 1024).toFixed(1);
+    $("medidor-kb").innerText = "📊 " + kb + " KB";
+  }
+}
+
+function zerarContadorBytes(){
+  bytesTrafegados = 0;
+  somarBytes(0);
+}
+
+function limparCacheLocalMensagens(){
+  cacheMensagens = {};
+  ultimaChaveFb = "";
+  chavesVistas = {};
+  try{
+    localStorage.removeItem("sl_cache_msgs");
+    localStorage.removeItem("sl_last_key");
+  }catch(e){}
+  alert("Cache local limpo! Sincronizando últimas mensagens...");
+  lerMsgs(true);
+}
+
+function resetarSyncCompleto(){
+  ultimaChaveFb = "";
+  setStore("sl_last_key", "");
+  lerMsgs(true);
+}
+
+document.addEventListener("visibilitychange", function(){
+  if(!document.hidden){
+    naoLidasCount = 0;
+    document.title = "SinalLivre PRO — Comunicação Universal";
+    lerMsgs(false);
+  }
+});
+
+function iniciarReply(autor, trecho){
+  replyAtual = {autor: autor, trecho: trecho.slice(0, 65)};
+  $("reply-texto").innerText = "↩ " + autor + ": " + replyAtual.trecho;
+  $("reply-box").className = "reply-bar";
+  $("txt").focus();
+}
+
+function cancelarReply(){
+  replyAtual = null;
+  if($("reply-box")) $("reply-box").className = "reply-bar hide";
+}
+
+function reagirMsg(emoji, autor, trecho){
+  var resumo = "Reagiu " + emoji + " à msg de " + autor + ": \"" + trecho.slice(0, 35) + "\"";
+  enviar("texto", resumo);
+}
+
+function apagarMinhaMsg(key){
+  if(!key || !cacheMensagens[key]) return;
+  if(cacheMensagens[key].de_usuario !== eu) return;
+  if(!confirm("Apagar esta mensagem para todos?")) return;
+  delete cacheMensagens[key];
+  limparCacheAntigo();
+  renderizarDadosMensagens(cacheMensagens);
+  fb("mensagens/" + key, "DELETE", null, function(){});
+}
+
+function limparCacheAntigo(){
+  var ks = Object.keys(cacheMensagens);
+  if(ks.length > 60){
+    ks.sort();
+    var remover = ks.slice(0, ks.length - 60);
+    for(var i=0; i<remover.length; i++) delete cacheMensagens[remover[i]];
+  }
+  try{ setStore("sl_cache_msgs", JSON.stringify(cacheMensagens)); }catch(e){}
+}
+
+function renderizarDadosMensagens(dados){
+    atualizarStatus();
+    renderFavs();
+    var filtroAtual = normalizarDestino($("destino").value);
+    var termoBusca = ($("busca-chat") ? $("busca-chat").value : "").trim().toLowerCase();
+    var html = "", alertaNovo = "", ultimaFala = "";
+    var agora = Date.now();
+
+    if(dados && typeof dados === "object" && !dados.erro){
+      var keys = Object.keys(dados).sort();
+      var limiteTela = (detectarRoamingAutomatico() || !estaNoWiFi()) ? 35 : 60;
+      var inicio = Math.max(0, keys.length - limiteTela);
+      var primeiraCarga = Object.keys(chavesVistas).length === 0;
+
+      for(var i=inicio; i<keys.length; i++){
+        var key = keys[i];
+        var m = dados[key];
+        if(!m || !m.de_usuario) continue;
+
+        if(m.expira_em && agora > m.expira_em){
+          continue;
+        }
+
+        var ehGrupoMeu = m.para_usuario.charAt(0) === "#" && meusGrupos.indexOf(m.para_usuario) > -1;
+        var ehPrivadoMeu = m.para_usuario === eu || (m.de_usuario === eu && m.para_usuario.charAt(0) === "@");
+        var ehGeral = m.para_usuario === "TODOS";
+        if(!ehGrupoMeu && !ehPrivadoMeu && !ehGeral) continue;
+
+        if(!chavesVistas[key]){
+          chavesVistas[key] = true;
+          if(!primeiraCarga && m.de_usuario !== eu){
+            if(document.hidden){
+              naoLidasCount++;
+              document.title = "(" + naoLidasCount + ") SinalLivre PRO";
+            }
+            if(m.tipo === "sos_mulher" || m.tipo === "sos") alertaNovo = "sos";
+            else if(m.tipo === "chamada") alertaNovo = "chamada";
+            else if(m.tipo === "aviso"){
+              alertaNovo = "aviso";
+              ultimaFala = m.de_usuario + ": " + m.conteudo;
+            } else {
+              alertaNovo = "msg";
+              if(m.tipo === "texto") ultimaFala = m.de_usuario + ": " + m.conteudo;
+            }
+          }
+        }
+
+        if(m.de_usuario !== eu && m.para_usuario.charAt(0) !== "#") addFav(m.de_usuario);
+        if(m.tipo === "chamada" && m.para_usuario === eu){
+          m.id = key;
+          tratarSinalVoz(m);
+          continue;
+        }
+        if(m.tipo === "chamada") continue;
+
+        var isEmergencia = m.tipo === "sos" || m.tipo === "sos_mulher";
+        if(!isEmergencia){
+          if(filtroAtual.charAt(0) === "#" && m.para_usuario !== filtroAtual) continue;
+          if(filtroAtual.charAt(0) === "@"){
+            var par = (m.de_usuario === eu && m.para_usuario === filtroAtual) || (m.de_usuario === filtroAtual && m.para_usuario === eu);
+            if(!par) continue;
+          }
+          if(filtroAtual === "TODOS" && m.para_usuario.charAt(0) === "#") continue;
+        }
+
+        if(termoBusca){
+          var textoPesq = (m.de_usuario + " " + (m.tipo === "texto" ? m.conteudo : m.tipo)).toLowerCase();
+          if(textoPesq.indexOf(termoBusca) === -1) continue;
+        }
+
+        var cls = "m" + (m.de_usuario === eu ? " eu" : "");
+        if(m.tipo === "sos") cls += " msos";
+        else if(m.tipo === "sos_mulher") cls += " msos-m";
+        else if(m.tipo === "aviso") cls += " maviso";
+        else if(m.para_usuario.charAt(0) === "#") cls += " grp";
+        else if(m.para_usuario !== "TODOS") cls += " priv";
+
+        var tag = "";
+        if(m.tipo === "aviso") tag += " [📢]";
+        if(m.para_usuario.charAt(0) === "#") tag += " [" + m.para_usuario + "]";
+        else if(m.para_usuario !== "TODOS") tag += " [Priv->" + m.para_usuario + "]";
+        if(m.expira_em) tag += '<span class="chip-exp">⏱️ Temp</span>';
+
+        var hora = "";
+        if(m.criado_em){
+          var dt = new Date(m.criado_em);
+          hora = ("0"+dt.getHours()).slice(-2) + ":" + ("0"+dt.getMinutes()).slice(-2);
+        }
+
+        var quoteHtml = "";
+        if(m.reply_to && m.reply_to.autor){
+          quoteHtml = '<div class="quote-box"><b>' + esc(m.reply_to.autor) + ':</b> ' + esc(m.reply_to.trecho) + '</div>';
+        }
+
+        var corpoMsg = esc(m.conteudo);
+        var resumoAcao = m.tipo === "texto" ? m.conteudo : ("[" + m.tipo.toUpperCase() + "]");
+        if(m.tipo === "audio" && typeof m.conteudo === "string" && m.conteudo.indexOf("data:audio/") === 0){
+          corpoMsg = '<div class="audio-msg"><audio controls preload="none" src="' + m.conteudo.replace(/"/g, "&quot;") + '"></audio></div>';
+        } else if(m.tipo === "foto" && typeof m.conteudo === "string" && m.conteudo.indexOf("data:image/") === 0){
+          if(modoRoamingAtivo || !estaNoWiFi()){
+            var kbFoto = Math.max(1, Math.round((m.conteudo.length * 0.75) / 1024));
+            corpoMsg = '<div class="media-msg"><button type="button" onclick="revelarMidia(this, \'foto\', \'' + encodeURIComponent(m.conteudo) + '\')">📷 Ver Foto (~' + kbFoto + ' KB)</button></div>';
+          } else {
+            corpoMsg = '<div class="media-msg"><img loading="lazy" alt="Foto enviada" src="' + m.conteudo.replace(/"/g, "&quot;") + '"></div>';
+          }
+        } else if(m.tipo === "video" && typeof m.conteudo === "string" && m.conteudo.indexOf("data:video/") === 0){
+          var kbVid = Math.max(1, Math.round((m.conteudo.length * 0.75) / 1024));
+          if(modoRoamingAtivo || !estaNoWiFi()){
+            corpoMsg = '<div class="media-msg"><button type="button" onclick="revelarMidia(this, \'video\', \'' + encodeURIComponent(m.conteudo) + '\')">🎬 Carregar Vídeo (~' + kbVid + ' KB)</button></div>';
+          } else {
+            corpoMsg = '<div class="media-msg"><video controls preload="none" src="' + m.conteudo.replace(/"/g, "&quot;") + '"></video></div>';
+          }
+        }
+
+        var safeAutor = esc(m.de_usuario).replace(/'/g, "");
+        var safeResumo = esc(resumoAcao).replace(/'/g, "").replace(/"/g, "");
+        var btnApagar = (m.de_usuario === eu) ? ('<button type="button" onclick="apagarMinhaMsg(\'' + key + '\')" title="Apagar">🗑️</button>') : '';
+        var acoesHtml = '<div class="msg-actions">' +
+          '<button type="button" onclick="iniciarReply(\'' + safeAutor + '\', \'' + safeResumo + '\')">↩ Responder</button>' +
+          '<button type="button" onclick="reagirMsg(\'👍\', \'' + safeAutor + '\', \'' + safeResumo + '\')">👍</button>' +
+          '<button type="button" onclick="reagirMsg(\'❤️\', \'' + safeAutor + '\', \'' + safeResumo + '\')">❤️</button>' +
+          btnApagar +
+          '</div>';
+
+        html += '<div class="' + cls + '"><small>' + hora + '</small><b>' + esc(m.de_usuario) + tag + '</b>' + quoteHtml + '<br>' + corpoMsg + acoesHtml + '</div>';
+      }
+    }
+
+    for(var f=0; f<filaOffline.length; f++){
+      var mf = filaOffline[f];
+      var resumoFila = (mf.tipo === "foto" || mf.tipo === "video" || mf.tipo === "audio") ? ("[" + mf.tipo.toUpperCase() + " aguardando sinal]") : esc(mf.conteudo);
+      html += '<div class="m eu"><small>⏳ Fila</small><b>' + esc(mf.de_usuario) + ' [' + esc(mf.para_usuario) + ']</b><br>' + resumoFila + '</div>';
+    }
+
+    for(var r=0; r<msgsLocaisRadio.length; r++){
+      html += '<div class="m mradio"><small>' + msgsLocaisRadio[r].hora + '</small><b>📡 [LoRa] ' + esc(msgsLocaisRadio[r].de) + '</b><br>' + esc(msgsLocaisRadio[r].txt) + '</div>';
+    }
+
+    if(alertaNovo) tocar(alertaNovo);
+    if(ultimaFala) falar(ultimaFala);
+
+    var box = $("msgs");
+    var fim = box.scrollTop + box.clientHeight >= box.scrollHeight - 25;
+    box.innerHTML = html || "<div class='m'>Nenhuma mensagem encontrada em <b>" + esc(filtroAtual) + "</b>.</div>";
+    if(fim) box.scrollTop = box.scrollHeight;
+}
+
+function lerMsgs(forcarJanela){
+  if(!eu) return;
+  if(document.hidden && (detectarRoamingAutomatico() || !estaNoWiFi())) return;
+
+  var usarDelta = (!forcarJanela && ultimaChaveFb && ultimaChaveFb.length > 5);
+  var limit = (detectarRoamingAutomatico() || !estaNoWiFi()) ? 20 : 30;
+  var query = usarDelta
+    ? ('mensagens.json?orderBy="$key"&startAt="' + encodeURIComponent(ultimaChaveFb) + '"')
+    : ('mensagens.json?orderBy="$key"&limitToLast=' + limit);
+
+  try{
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", URL_FB + "/" + query, true);
+    xhr.timeout = 8000;
+    xhr.onreadystatechange = function(){
+      if(xhr.readyState === 4){
+        if(xhr.status >= 200 && xhr.status < 300){
+          dbOnline = true;
+          somarBytes(xhr.responseText ? xhr.responseText.length : 0);
+          var resp = null;
+          try{ resp = JSON.parse(xhr.responseText); }catch(e){}
+          if(resp && typeof resp === "object"){
+            var ks = Object.keys(resp).sort();
+            var houveNova = false;
+            for(var i=0; i<ks.length; i++){
+              if(!cacheMensagens[ks[i]]) houveNova = true;
+              cacheMensagens[ks[i]] = resp[ks[i]];
+            }
+            if(ks.length > 0){
+              ultimaChaveFb = ks[ks.length - 1];
+              setStore("sl_last_key", ultimaChaveFb);
+            }
+            if(houveNova || !usarDelta){
+              limparCacheAntigo();
+              renderizarDadosMensagens(cacheMensagens);
+            } else {
+              atualizarStatus();
+            }
+          } else if(usarDelta) {
+            // Chave antiga pode ter sido apagada: refaz busca inicial na próxima
+            ultimaChaveFb = "";
+            setStore("sl_last_key", "");
+          }
+        } else {
+          dbOnline = false;
+          atualizarStatus();
+        }
+      }
+    };
+    xhr.onerror = function(){ dbOnline = false; atualizarStatus(); };
+    xhr.ontimeout = function(){ dbOnline = false; atualizarStatus(); };
+    xhr.send(null);
+  }catch(e){
+    dbOnline = false;
+    atualizarStatus();
+  }
+}
+
+function enviar(tipo, textoFixo, destinoForcado){
+  var t = textoFixo || $("txt").value.trim();
+  if(!t) return;
+  var dest = destinoForcado || normalizarDestino($("destino").value);
+  addFav(dest);
+  if(!textoFixo) $("txt").value = "";
+
+  if(pro && btCharWrite){
+    transmitirPacoteLoRa(eu + " -> " + dest + ": " + t);
+  }
+
+  var ttl = parseInt($("sel-expira") ? $("sel-expira").value : "0", 10) || 0;
+  var pacote = {
+    de_usuario: eu,
+    para_usuario: dest,
+    tipo: tipo || "texto",
+    conteudo: t,
+    criado_em: Date.now()
+  };
+  if(ttl > 0) pacote.expira_em = Date.now() + ttl;
+  if(replyAtual){
+    pacote.reply_to = replyAtual;
+    cancelarReply();
+  }
+
+  somarBytes(JSON.stringify(pacote).length);
+  mostrarAvisoEntrega("⏳ Enviando...");
+  fb("mensagens", "POST", pacote, function(ok){
+    if(!ok || ok.erro){
+      filaOffline.push(pacote);
+      setStore("sl_fila", JSON.stringify(filaOffline));
+      mostrarAvisoEntrega("📴 Sem sinal agora — salvo na fila para enviar automático.");
+      atualizarStatus();
+      renderizarDadosMensagens(cacheMensagens);
+    } else {
+      if(ok.name){
+        cacheMensagens[ok.name] = pacote;
+        ultimaChaveFb = ok.name;
+        setStore("sl_last_key", ultimaChaveFb);
+        limparCacheAntigo();
+      }
+      mostrarAvisoEntrega("");
+      renderizarDadosMensagens(cacheMensagens);
+    }
+  });
+}
+
+function obterGPS(cb){
+  if(!CAP.gps) return cb(" (Aparelho sem GPS ativo — enviado via rede/IP)");
+  navigator.geolocation.getCurrentPosition(
+    function(pos){ cb(" https://maps.google.com/?q=" + pos.coords.latitude.toFixed(5) + "," + pos.coords.longitude.toFixed(5)); },
+    function(){ cb(" (Localização não autorizada — enviado via rede)"); },
+    {enableHighAccuracy:true, timeout:6000}
+  );
+}
+
+function enviarGPS(){
+  $("hw-info").innerText = "Buscando localização...";
+  obterGPS(function(link){
+    $("hw-info").innerText = "Localização capturada!";
+    enviar("texto", "📍 Localização:" + link);
+    tab("chat");
+  });
+}
+
+function dispararSOS(){
+  tocar("sos");
+  toggleLanterna(true);
+  obterGPS(function(link){
+    var msg = "🚨 SOS / PÂNICO! Pedido de socorro imediato!" + link;
+    enviar("sos", msg, "TODOS");
+    for(var i=0; i<meusGrupos.length; i++) enviar("sos", msg, meusGrupos[i]);
+  });
+}
+
+function dispararSOSMulher(){
+  obterGPS(function(link){
+    var msgSocorro = "💜 SOS MULHER — PEDIDO DE SOCORRO (VIOLÊNCIA / AGRESSÃO)!" + link;
+    enviar("sos_mulher", msgSocorro, "TODOS");
+    for(var i=0; i<meusGrupos.length; i++) enviar("sos_mulher", msgSocorro, meusGrupos[i]);
+    if(confirm("💜 Alerta silencioso enviado!\n\nDiscar agora para Central da Mulher (180)?")){
+      window.location.href = "tel:180";
+    }
+  });
+}
+
+function toggleLanterna(forcarLigar){
+  if(!CAP.webrtc){
+    $("hw-info").innerText = "Neste celular de botão, use a tecla dedicada da lanterna física do aparelho.";
+    return;
+  }
+  try{
+    if(!torchTrack){
+      navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(stream){
+        torchTrack = stream.getVideoTracks()[0];
+        torchOn = true;
+        torchTrack.applyConstraints({advanced:[{torch:true}]});
+        $("hw-info").innerText = "Lanterna LIGADA.";
+      }).catch(function(){ $("hw-info").innerText = "Lanterna indisponível pelo navegador."; });
+    } else {
+      torchOn = forcarLigar ? true : !torchOn;
+      torchTrack.applyConstraints({advanced:[{torch:torchOn}]});
+      $("hw-info").innerText = torchOn ? "Lanterna LIGADA." : "Lanterna desligada.";
+    }
+  }catch(e){}
+}
+
+function testarBussola(){
+  if("DeviceOrientationEvent" in window){
+    window.addEventListener("deviceorientation", function handler(e){
+      $("hw-info").innerText = "🧭 Bússola: " + (e.alpha ? Math.round(e.alpha) + "°" : "Ativa");
+      window.removeEventListener("deviceorientation", handler);
+    });
+  } else {
+    $("hw-info").innerText = "Sensor de bússola não disponível neste aparelho.";
+  }
+}
+
+function conectarRadioBT(){
+  if(!CAP.bluetooth) return alert("Este celular/navegador não suporta Bluetooth BLE pelo navegador.");
+  if(!exigirPro("Rádio LoRa Bluetooth")) return;
+  var NUS_SERVICE = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
+  var NUS_RX = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
+  var NUS_TX = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
+  navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [NUS_SERVICE]}).then(function(dev){
+    btDevice = dev;
+    return dev.gatt.connect();
+  }).then(function(server){
+    $("btn-bt-off").className = "";
+    $("hw-info").innerText = "✅ Rádio conectado!";
+    atualizarStatus();
+    return server.getPrimaryService(NUS_SERVICE);
+  }).then(function(service){
+    service.getCharacteristic(NUS_RX).then(function(c){ btCharWrite = c; });
+    service.getCharacteristic(NUS_TX).then(function(c){
+      c.startNotifications();
+      c.addEventListener("characteristicvaluechanged", function(e){
+        registrarMsgRadio("LoRa", new TextDecoder().decode(e.target.value));
+      });
+    });
+  }).catch(function(){});
+}
+
+function desconectarRadioBT(){
+  if(btDevice && btDevice.gatt && btDevice.gatt.connected) btDevice.gatt.disconnect();
+  btDevice = null; btCharWrite = null;
+  $("btn-bt-off").className = "hide";
+  atualizarStatus();
+}
+
+function transmitirPacoteLoRa(texto){
+  if(!pro || !btCharWrite) return;
+  try{
+    btCharWrite.writeValue(new TextEncoder().encode(texto + "\n"));
+    registrarMsgRadio(eu, texto);
+  }catch(e){}
+}
+
+function enviarViaRadioManual(){
+  if(!CAP.bluetooth) return alert("Rádio LoRa Bluetooth disponível apenas em smartphones com Chrome/Android.");
+  if(!exigirPro("Transmissão LoRa")) return;
+  var t = $("txt").value.trim();
+  if(!t) return alert("Digite uma mensagem primeiro.");
+  if(!btCharWrite){
+    alert("Conecte seu rádio LoRa na aba Rádio/GPS primeiro.");
+    tab("hw");
+    return;
+  }
+  $("txt").value = "";
+  transmitirPacoteLoRa(eu + ": " + t);
+}
+
+function registrarMsgRadio(remetente, texto){
+  var dt = new Date();
+  var hora = ("0"+dt.getHours()).slice(-2) + ":" + ("0"+dt.getMinutes()).slice(-2);
+  msgsLocaisRadio.push({de: remetente, txt: texto, hora: hora});
+  if(msgsLocaisRadio.length > 20) msgsLocaisRadio.shift();
+  setStore("sl_radio_msgs", JSON.stringify(msgsLocaisRadio));
+  tocar("msg");
+  falar(texto);
+  renderizarDadosMensagens(cacheMensagens);
+}
+
+function iniciarChamada(comVideo){
+  if(!CAP.webrtc){
+    var destBotao = normalizarDestino($("destino").value);
+    if(confirm("📞 Este celular de botão não suporta chamada pela internet (WebRTC).\n\nDeseja enviar um pedido de retorno por texto para " + destBotao + " ou abrir o discador do telefone?")){
+      if(destBotao !== "TODOS") enviar("texto", "📞 Por favor, me ligue no telefone normal!");
+      window.location.href = "tel:";
+    }
+    return;
+  }
+  if(!exigirPro(comVideo ? "Vídeo ao Vivo" : "Ligação de Voz")) return;
+  var dest = normalizarDestino($("destino").value);
+  if(!dest || dest === "TODOS" || dest.charAt(0) === "#") return alert("Digite o @apelido da pessoa para ligar.");
+  if(comVideo && !CAP.camera) comVideo = false;
+
+  addFav(dest);
+  tocar("chamada");
+  navigator.mediaDevices.getUserMedia({audio:true, video: comVideo ? {facingMode:"user"} : false}).then(function(stream){
+    localStream = stream;
+    $("voz-status").className = "";
+    $("voz-status").style.background = comVideo ? "#6d28d9" : "#0369a1";
+    $("voz-txt").innerText = (comVideo ? "📹 Vídeo: " : "📞 Voz: ") + dest + "...";
+    if(comVideo){
+      $("area-videos").className = "video-box";
+      $("vid-local").srcObject = localStream;
+    } else {
+      $("area-videos").className = "video-box hide";
+    }
+    pc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+    localStream.getTracks().forEach(function(tr){ pc.addTrack(tr, localStream); });
+    pc.ontrack = function(e){
+      if(e.streams[0].getVideoTracks().length > 0){
+        $("area-videos").className = "video-box";
+        $("vid-remoto").srcObject = e.streams[0];
+      } else {
+        $("remoto-audio").srcObject = e.streams[0];
+      }
+    };
+    return pc.createOffer();
+  }).then(function(offer){
+    return pc.setLocalDescription(offer);
+  }).then(function(){
+    setTimeout(function(){
+      fb("mensagens", "POST", {
+        de_usuario:eu, para_usuario:dest, tipo:"chamada",
+        conteudo:JSON.stringify({sdp:pc.localDescription, video:comVideo}), criado_em: Date.now()
+      });
+    }, 1000);
+  }).catch(function(){ alert("Não foi possível acessar microfone/câmera."); });
+}
+
+function tratarSinalVoz(m){
+  if(sinaisVistos[m.id] || !CAP.webrtc) return;
+  sinaisVistos[m.id] = true;
+  if(m.criado_em && (Date.now() - m.criado_em) > 45000) return;
+  var pacote = JSON.parse(m.conteudo);
+  var sdp = pacote.sdp || pacote;
+  var querVideo = !!pacote.video;
+
+  if(sdp.type === "offer"){
+    if(!pro) return;
+    if(!confirm((querVideo ? "📹 Vídeo" : "📞 Voz") + " de " + m.de_usuario + ". Atender?")) return;
+    var usarVid = querVideo && CAP.camera;
+    navigator.mediaDevices.getUserMedia({audio:true, video: usarVid ? {facingMode:"user"} : false}).then(function(stream){
+      localStream = stream;
+      $("voz-status").className = "";
+      $("voz-txt").innerText = "Em chamada: " + m.de_usuario;
+      if(usarVid){
+        $("area-videos").className = "video-box";
+        $("vid-local").srcObject = localStream;
+      }
+      pc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+      localStream.getTracks().forEach(function(tr){ pc.addTrack(tr, localStream); });
+      pc.ontrack = function(e){
+        if(e.streams[0].getVideoTracks().length > 0){
+          $("area-videos").className = "video-box";
+          $("vid-remoto").srcObject = e.streams[0];
+        } else {
+          $("remoto-audio").srcObject = e.streams[0];
+        }
+      };
+      return pc.setRemoteDescription(sdp);
+    }).then(function(){
+      return pc.createAnswer();
+    }).then(function(ans){
+      return pc.setLocalDescription(ans);
+    }).then(function(){
+      setTimeout(function(){
+        fb("mensagens", "POST", {
+          de_usuario:eu, para_usuario:m.de_usuario, tipo:"chamada",
+          conteudo:JSON.stringify({sdp:pc.localDescription, video:usarVid}), criado_em: Date.now()
+        });
+      }, 1000);
+    });
+  } else if(sdp.type === "answer" && pc){
+    $("voz-txt").innerText = "Conectado: " + m.de_usuario;
+    pc.setRemoteDescription(sdp);
+  }
+}
+
+function encerrarVoz(){
+  if(pc){ pc.close(); pc = null; }
+  if(localStream){ localStream.getTracks().forEach(function(t){ t.stop(); }); localStream = null; }
+  $("vid-local").srcObject = null;
+  $("vid-remoto").srcObject = null;
+  $("area-videos").className = "video-box hide";
+  $("voz-status").className = "hide";
+}
+
+function salvarNota(){ setStore("sl_nota", $("nota").value); alert("Nota salva no aparelho!"); }
+function enviarNota(){ var n = $("nota").value.trim(); if(n){ enviar("texto", "[Nota] " + n); tab("chat"); } }
+
+function calc(){
+  var v = parseFloat($("c-val").value) || 0;
+  var u = $("c-un").value;
+  if(u === "pct"){
+    $("c-res").innerHTML = "• 10%: <b>" + (v*0.10).toFixed(2) + "</b><br>• 15%: <b>" + (v*0.15).toFixed(2) + "</b><br>• 20%: <b>" + (v*0.20).toFixed(2) + "</b>";
+  } else if(u === "div"){
+    $("c-res").innerHTML = "• ÷ 2: <b>" + (v/2).toFixed(2) + "</b><br>• ÷ 3: <b>" + (v/3).toFixed(2) + "</b><br>• ÷ 4: <b>" + (v/4).toFixed(2) + "</b>";
+  } else if(u === "km"){
+    $("c-res").innerHTML = "• Metros: <b>" + (v*1000) + " m</b><br>• Milhas: <b>" + (v*0.62137).toFixed(2) + " mi</b>";
+  } else {
+    $("c-res").innerHTML = "• Hectares: <b>" + v.toFixed(2) + " ha</b><br>• Metros²: <b>" + (v*10000) + " m²</b><br>• Alqueire: <b>" + (v/2.42).toFixed(2) + " alq</b>";
+  }
+}
+
+function copiarPix(){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(SUPORTE_EMAIL);
+  }
+  alert("Chave Pix: " + SUPORTE_EMAIL + " (R$ 49,90)");
+}
+
+function abrirSuporteWhatsApp(){
+  var userTag = eu || "Visitante";
+  var msg = encodeURIComponent("Hello! / Olá! I want to activate SinalLivre PRO (User: " + userTag + " | Language: " + idiomaAtual.toUpperCase() + ").");
+  window.open("https://wa.me/" + SUPORTE_WPP + "?text=" + msg, "_blank");
+}
+
+function abrirSuporteEmail(){
+  var userTag = eu || "Visitante";
+  var assunto = encodeURIComponent("SinalLivre PRO - International Payment / Support (" + userTag + ")");
+  var corpo = encodeURIComponent("Hello! / Olá!\n\nI would like to purchase/activate SinalLivre PRO.\nUser: " + userTag + "\nLanguage: " + idiomaAtual.toUpperCase() + "\n\nPlease send payment instructions (PayPal / Wise / Card).");
+  window.location.href = "mailto:" + SUPORTE_EMAIL + "?subject=" + assunto + "&body=" + corpo;
+}
+
+function ativarPro(){
+  var c = $("cod-pro").value.trim().toUpperCase();
+  if(!c) return alert("Digite o código.");
+  fb("codigos_ativacao/" + c, "GET", null, function(cod){
+    if(!cod || cod.erro || cod.usado !== false) return alert("Código inválido ou já usado.");
+    fb("codigos_ativacao/" + c, "PATCH", {usado: true, usado_por: eu});
+    fb("usuarios/" + eu.replace("@",""), "PATCH", {pro: true});
+    pro = true;
+    setStore("sl_pro", "1");
+    atualizarStatus();
+    alert("Licença PRO ativada!");
+  });
+}
+
+var mediaRecorder = null, audioChunks = [], gravandoAudio = false, audioTimer = null, audioTick = null, audioSegundos = 0, audioStreamRef = null;
+var previewPendente = null;
+
+function toggleExtrasChat(){
+  var el = $("chat-extras");
+  if(!el) return;
+  el.className = (el.className.indexOf("hide") > -1) ? "row" : "row hide";
+}
+
+function mostrarAvisoEntrega(txt){
+  var el = $("aviso-entrega-chat");
+  if(!el) return;
+  if(!txt){
+    el.className = "aviso-entrega hide";
+    el.innerText = "";
+  } else {
+    el.className = "aviso-entrega";
+    el.innerText = txt;
+  }
+}
+
+function abrirPreviewMidia(tipo, dataUrl){
+  previewPendente = {tipo: tipo, dataUrl: dataUrl};
+  var kb = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
+  $("preview-peso").innerText = "~" + kb + " KB";
+  var cont = $("preview-conteudo");
+  if(tipo === "audio"){
+    $("preview-titulo").innerText = "🎤 Ouvir áudio antes de enviar:";
+    cont.innerHTML = '<audio controls src="' + dataUrl.replace(/"/g, "&quot;") + '"></audio>';
+  } else if(tipo === "foto"){
+    $("preview-titulo").innerText = "📷 Conferir foto comprimida:";
+    cont.innerHTML = '<img alt="Prévia" src="' + dataUrl.replace(/"/g, "&quot;") + '">';
+  } else {
+    $("preview-titulo").innerText = "🎬 Conferir vídeo curto:";
+    cont.innerHTML = '<video controls src="' + dataUrl.replace(/"/g, "&quot;") + '"></video>';
+  }
+  $("preview-midia-box").className = "preview-box";
+}
+
+function cancelarPreview(){
+  previewPendente = null;
+  if($("preview-conteudo")) $("preview-conteudo").innerHTML = "";
+  if($("preview-midia-box")) $("preview-midia-box").className = "preview-box hide";
+}
+
+function confirmarEnvioPreview(){
+  if(!previewPendente) return;
+  var item = previewPendente;
+  cancelarPreview();
+  enviar(item.tipo, item.dataUrl);
+}
+
+function escolherMimeAudio(){
+  if(!window.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
+  var tipos = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"];
+  for(var i=0; i<tipos.length; i++){
+    if(MediaRecorder.isTypeSupported(tipos[i])) return tipos[i];
+  }
+  return "";
+}
+
+function limparGravacaoAudio(){
+  if(audioTimer){ clearTimeout(audioTimer); audioTimer = null; }
+  if(audioTick){ clearInterval(audioTick); audioTick = null; }
+  audioSegundos = 0;
+  gravandoAudio = false;
+  mediaRecorder = null;
+  audioChunks = [];
+  if(audioStreamRef){
+    try{ audioStreamRef.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    audioStreamRef = null;
+  }
+  var btn = $("btn-audio-rec");
+  if(btn){
+    btn.className = "";
+    btn.innerText = "🎤 Áudio";
+  }
+}
+
+function toggleGravacaoAudio(){
+  if(!eu) return alert("Entre na sua conta primeiro.");
+  if(gravandoAudio){
+    pararGravacaoAudio();
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+    return alert("Este navegador ou aparelho não suporta gravação de áudio.");
+  }
+  var btn = $("btn-audio-rec");
+  navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}).then(function(stream){
+    audioStreamRef = stream;
+    audioChunks = [];
+    var mime = escolherMimeAudio();
+    var opts = mime ? {mimeType: mime, audioBitsPerSecond: 16000} : {audioBitsPerSecond: 16000};
+    try{
+      mediaRecorder = new MediaRecorder(stream, opts);
+    }catch(e){
+      mediaRecorder = new MediaRecorder(stream);
+    }
+    mediaRecorder.ondataavailable = function(ev){
+      if(ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+    };
+    mediaRecorder.onstop = function(){
+      var blob = new Blob(audioChunks, {type: mediaRecorder && mediaRecorder.mimeType ? mediaRecorder.mimeType : (mime || "audio/webm")});
+      var streamToStop = audioStreamRef;
+      limparGravacaoAudio();
+      if(streamToStop){
+        try{ streamToStop.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      }
+      if(!blob.size || blob.size < 200){
+        return alert("Áudio muito curto ou vazio. Tente falar por 1 ou 2 segundos.");
+      }
+      if(blob.size > 700000){
+        return alert("Áudio muito longo para envio direto. Grave um clipe mais curto.");
+      }
+      var reader = new FileReader();
+      reader.onloadend = function(){
+        var dataUrl = reader.result;
+        if(typeof dataUrl === "string" && dataUrl.indexOf("data:audio/") === 0){
+          abrirPreviewMidia("audio", dataUrl);
+        }
+      };
+      reader.readAsDataURL(blob);
+    };
+    mediaRecorder.start();
+    gravandoAudio = true;
+    audioSegundos = 0;
+    if(btn){
+      btn.className = "btn-rec-ativo";
+      btn.innerText = "⏹ 0s/15s";
+    }
+    audioTick = setInterval(function(){
+      audioSegundos++;
+      if(btn && gravandoAudio) btn.innerText = "⏹ " + audioSegundos + "s/15s";
+    }, 1000);
+    audioTimer = setTimeout(function(){
+      if(gravandoAudio) pararGravacaoAudio();
+    }, 15000);
+  }).catch(function(){
+    limparGravacaoAudio();
+    alert("Permissão de microfone negada ou microfone indisponível.");
+  });
+}
+
+function pararGravacaoAudio(){
+  if(mediaRecorder && mediaRecorder.state !== "inactive"){
+    try{ mediaRecorder.stop(); }catch(e){ limparGravacaoAudio(); }
+  } else {
+    limparGravacaoAudio();
+  }
+}
+
+var modoRoamingAtivo = getStore("sl_roaming", "0") === "1";
+
+function detectarRoamingAutomatico(){
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var redeRoaming = !!(conn && conn.roaming);
+  var saveData = !!(conn && conn.saveData);
+  var efetivo = modoRoamingAtivo || redeRoaming || saveData;
+  if($("roaming-aviso")){
+    $("roaming-aviso").className = efetivo ? "eco-banner" : "eco-banner hide";
+  }
+  if($("st-eco")){
+    $("st-eco").innerText = efetivo ? "📶 Roaming/Eco: ON" : (estaNoWiFi() ? "📶 Wi-Fi: Delta" : "📱 Móvel: Delta");
+  }
+  if($("btn-roaming")){
+    $("btn-roaming").innerText = "📶 Modo Roaming / Economia Extrema: " + (modoRoamingAtivo ? "ON" : (redeRoaming ? "AUTO (Roaming)" : "OFF"));
+  }
+  return efetivo;
+}
+
+function estaNoWiFi(){
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if(!conn || !conn.type) return true;
+  return conn.type === "wifi" || conn.type === "ethernet";
+}
+
+function toggleRoaming(){
+  modoRoamingAtivo = !modoRoamingAtivo;
+  setStore("sl_roaming", modoRoamingAtivo ? "1" : "0");
+  detectarRoamingAutomatico();
+  renderizarDadosMensagens(cacheMensagens);
+}
+
+function revelarMidia(btn, tipo, codificado){
+  try{
+    var src = decodeURIComponent(codificado);
+    var pai = btn.parentNode;
+    if(!pai) return;
+    if(tipo === "foto"){
+      pai.innerHTML = '<img alt="Foto enviada" src="' + src.replace(/"/g, "&quot;") + '">';
+    } else {
+      pai.innerHTML = '<video controls autoplay preload="metadata" src="' + src.replace(/"/g, "&quot;") + '"></video>';
+    }
+  }catch(e){}
+}
+
+function escolherMidia(filtroAccept){
+  if(!eu) return alert("Entre na sua conta primeiro.");
+  var ecoAtivo = detectarRoamingAutomatico();
+  if(filtroAccept.indexOf("video") > -1 && (ecoAtivo || !estaNoWiFi())){
+    if(!confirm("📶 Você está em roaming ou dados móveis.\n\nVídeos consomem mais dados. Deseja escolher um vídeo curto (até ~350 KB)?")){
+      return;
+    }
+  }
+  var inp = $("inp-midia");
+  inp.accept = filtroAccept;
+  inp.value = "";
+  inp.click();
+}
+
+function comprimirImagemLeve(file, cb){
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    var img = new Image();
+    img.onload = function(){
+      var maxDim = (detectarRoamingAutomatico() || !estaNoWiFi()) ? 360 : 480;
+      var w = img.width, h = img.height;
+      if(w > maxDim || h > maxDim){
+        if(w > h){ h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      var canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      var qualidade = (detectarRoamingAutomatico() || !estaNoWiFi()) ? 0.42 : 0.52;
+      var dataUrl = canvas.toDataURL("image/jpeg", qualidade);
+      while(dataUrl.length > 180000 && qualidade > 0.20){
+        qualidade -= 0.08;
+        dataUrl = canvas.toDataURL("image/jpeg", qualidade);
+      }
+      if(dataUrl.length > 260000){
+        return alert("Foto ainda pesada para economizar dados. Tire uma foto mais simples.");
+      }
+      cb(dataUrl);
+    };
+    img.onerror = function(){ alert("Não foi possível ler a imagem."); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function processarArquivoMidia(inp){
+  if(!inp || !inp.files || !inp.files[0]) return;
+  var file = inp.files[0];
+  var ehImagem = file.type && file.type.indexOf("image/") === 0;
+  var ehVideo = file.type && file.type.indexOf("video/") === 0;
+
+  if(ehImagem){
+    comprimirImagemLeve(file, function(dataUrl){
+      abrirPreviewMidia("foto", dataUrl);
+    });
+    return;
+  }
+
+  if(ehVideo){
+    var limiteBytes = 360000;
+    if(file.size > limiteBytes){
+      return alert("Para economizar dados móveis e roaming, envie um vídeo bem curto e leve (até ~350 KB).");
+    }
+    var reader = new FileReader();
+    reader.onloadend = function(){
+      var dataUrl = reader.result;
+      if(typeof dataUrl === "string" && dataUrl.indexOf("data:video/") === 0){
+        if(dataUrl.length > 520000){
+          return alert("Vídeo ficou grande após codificar. Escolha um clipe menor.");
+        }
+        abrirPreviewMidia("video", dataUrl);
+      }
+    };
+    reader.readAsDataURL(file);
+    return;
+  }
+
+  alert("Escolha uma imagem ou vídeo válido.");
+}
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+mudarIdioma(preferenciaIdioma);
+if(eu) iniciarApp();
+verificarHardware();
+atualizarStatus();
+</script>
+</body>
+</html>
